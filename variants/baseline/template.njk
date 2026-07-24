@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of {{ profile.basics.full_name }} — {{ profile.basics.current_title }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">Portfolio / Curriculum Vitae</p>
+    <div class="hero-name">
+      <h1>{{ profile.basics.full_name }}</h1>
+      <img class="portrait" src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+    </div>
+    <p class="title">{{ profile.basics.current_title }}</p>
+    <nav aria-label="Contact links">
+      <a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>
+      <a href="https://{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">{{ profile.basics.url }}</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="profile-heading">
+      <h2 id="profile-heading">Profile</h2>
+      <div class="summary">
+        {% for paragraph in profile.summary | paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      </div>
+      <aside aria-label="Skills">
+        <p class="eyebrow">Technical index</p>
+        <ul class="skills">{% for skill in profile.skills %}<li>{{ skill }}</li>{% endfor %}</ul>
+      </aside>
+    </section>
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Selected experience</h2>
+      <div class="timeline">
+        {% for role in profile.experience %}
+        <article class="role">
+          <div class="role-marker" aria-hidden="true">{{ loop.index }}</div>
+          <div class="role-heading">
+            <p class="dates">{{ role.dates }}</p>
+            <h3>{{ role.title }}</h3>
+            {% if role.url %}<a href="{{ role.url }}" target="_blank" rel="noopener noreferrer">{{ role.company }}</a>{% else %}<p>{{ role.company }}</p>{% endif %}
+          </div>
+          <div class="role-body">
+            <ul>{% for description in role.descriptions %}<li>{{ description }}</li>{% endfor %}</ul>
+            <p class="tech">{% for technology in role.tech %}<span>{{ technology }}</span>{% endfor %}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="credentials" aria-labelledby="credentials-heading">
+      <h2 id="credentials-heading">Credentials</h2>
+      <div>
+        <h3>Education</h3>
+        {% for item in profile.education %}<article><strong>{{ item.degree }}</strong><p>{{ item.institution }}</p></article>{% endfor %}
+      </div>
+      <div>
+        <h3>Certification</h3>
+        {% for item in profile.certifications %}<article><strong>{{ item.name }}</strong><p>{{ item.issuer }}</p></article>{% endfor %}
+      </div>
+    </section>
+
+    {% if profile.references.length %}
+    <section aria-labelledby="references-heading">
+      <h2 id="references-heading">In their words</h2>
+      <div class="quotes">
+        {% for reference in profile.references %}
+        <figure><blockquote>“{{ reference.testimonial }}”</blockquote><figcaption>{{ reference.name }} · {{ reference.title }}</figcaption></figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer><span>{{ profile.basics.full_name }}</span><a href="mailto:{{ profile.basics.email }}">Start a conversation</a></footer>
+</body>
+</html>

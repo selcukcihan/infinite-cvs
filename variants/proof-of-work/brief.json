@@ -1,0 +1,9 @@
+{
+  "slug": "proof-of-work",
+  "name": "Proof of Work",
+  "direction": "Treat each case study as a concise mathematical argument: premise, constraints, construction, and verified result. Use a bookish serif for generous body copy, a sturdy sans for navigation, and monospace only for small code excerpts. The composition resembles a contemporary theorem journal with wide margins, numbered propositions, and occasional dry footnotes. Warm white, near-black, forest green, and one oxblood accent keep it scholarly but personable.",
+  "visualMotif": "Theorem blocks, proof-ending squares, dependency lemmas, margin diagrams, and outcome statements typeset as corollaries.",
+  "interactionIdea": "A persistent chapter index switches between short proof summaries and complete case studies; expandable lemmas reveal architecture details without lengthening the default mobile page.",
+  "round": 3,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

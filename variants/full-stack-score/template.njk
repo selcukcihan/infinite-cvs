@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Professional portfolio and career score for {{ profile.basics.full_name }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the program</a>
+
+  <header class="masthead">
+    <div class="masthead__rule" aria-hidden="true"><span>Op. {{ profile.experience | length }}</span></div>
+    <div class="identity">
+      <div class="identity__copy">
+        <p class="kicker">Career score · selected systems &amp; practice</p>
+        <h1>{{ profile.basics.full_name }}</h1>
+        <p class="role">{{ profile.basics.current_title }}</p>
+        <div class="contact-line" aria-label="Contact links">
+          {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+          {% if profile.basics.url %}<a href="{{ profile.basics.url }}">{{ profile.basics.url }}</a>{% endif %}
+        </div>
+      </div>
+      <figure class="portrait-wrap">
+        <div class="portrait-staves" aria-hidden="true"></div>
+        <img class="portrait" src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+        <figcaption>Profile portrait</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="overture section-shell" aria-labelledby="overture-title">
+      <div class="section-mark" aria-hidden="true">I</div>
+      <div>
+        <p class="eyebrow">Overture</p>
+        <h2 id="overture-title">Program notes</h2>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+      </div>
+      <aside class="legend" aria-label="Score legend">
+        <p class="legend__title">Four voices, one system</p>
+        <ul>
+          <li><span>UX</span> Interface</li>
+          <li><span>APP</span> Application</li>
+          <li><span>DATA</span> Data</li>
+          <li><span>OPS</span> Operations</li>
+        </ul>
+      </aside>
+    </section>
+
+    {% if profile.experience | length %}
+    <section class="score" aria-labelledby="score-title" data-score>
+      <div class="score__heading section-shell">
+        <div class="section-mark" aria-hidden="true">II</div>
+        <div>
+          <p class="eyebrow">The score</p>
+          <h2 id="score-title">Systems through time</h2>
+          <p>Move the playhead to hear one movement in plain language.</p>
+        </div>
+      </div>
+
+      <div class="conductor section-shell">
+        <label for="playhead">Career playhead <output id="playhead-output">1 / {{ profile.experience | length }}</output></label>
+        <input id="playhead" type="range" min="0" max="{{ (profile.experience | length) - 1 }}" value="0" step="1" aria-controls="score-annotation">
+        <div class="chapters" aria-label="Jump to a career movement">
+          {% for item in profile.experience %}
+            <button type="button" data-chapter="{{ loop.index0 }}" aria-label="Jump to {{ item.company }}">{{ loop.index }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="score-layout section-shell">
+        <div class="systems" aria-label="Visual career score">
+          {% for item in profile.experience %}
+          <article class="system{% if loop.first %} is-active{% endif %}" data-movement="{{ loop.index0 }}" data-title="{{ item.title }}" data-company="{{ item.company }}" data-dates="{{ item.dates }}" data-note="{% if item.descriptions %}{{ item.descriptions[0] }}{% endif %}">
+            <header>
+              <span class="measure">{{ loop.index }}</span>
+              <div>
+                <h3>{{ item.company }}</h3>
+                <p>{{ item.title }} · {{ item.dates }}</p>
+              </div>
+            </header>
+            <div class="staff" aria-hidden="true">
+              {% for lane in ['UX', 'APP', 'DATA', 'OPS'] %}
+              <div class="staff__lane"><span>{{ lane }}</span><i></i>
+                {% for skill in item.tech %}<b></b>{% endfor %}
+              </div>
+              {% endfor %}
+              <div class="barline"></div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        <aside class="annotation" id="score-annotation" aria-live="polite">
+          <p class="eyebrow">Now playing</p>
+          <p class="annotation__number">Movement 01</p>
+          <h3>{% if profile.experience[0] %}{{ profile.experience[0].company }}{% endif %}</h3>
+          <p class="annotation__meta">{% if profile.experience[0] %}{{ profile.experience[0].title }} · {{ profile.experience[0].dates }}{% endif %}</p>
+          <p class="annotation__note">{% if profile.experience[0].descriptions %}{{ profile.experience[0].descriptions[0] }}{% endif %}</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="movements section-shell" aria-labelledby="movements-title">
+      <div class="section-mark" aria-hidden="true">III</div>
+      <div class="movement-content">
+        <p class="eyebrow">Program booklet</p>
+        <h2 id="movements-title">Movements in full</h2>
+        <div class="movement-list">
+          {% for item in profile.experience %}
+          <article class="movement" id="{{ item.id }}">
+            <div class="movement__index" aria-hidden="true">{{ loop.index }}</div>
+            <div class="movement__body">
+              <header>
+                <p>{{ item.dates }}</p>
+                <h3>{{ item.title }}</h3>
+                {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }} <span aria-hidden="true">↗</span></a>{% else %}<p>{{ item.company }}</p>{% endif %}
+              </header>
+              {% if item.descriptions %}
+              <ul class="performance-notes">
+                {% for description in item.descriptions %}<li>{{ description }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+              {% if item.tech %}
+              <ul class="tech" aria-label="Technologies">
+                {% for technology in item.tech %}<li>{{ technology }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="repertoire section-shell" aria-labelledby="repertoire-title">
+      <div class="section-mark" aria-hidden="true">IV</div>
+      <div class="repertoire__main">
+        <p class="eyebrow">Repertoire</p>
+        <h2 id="repertoire-title">Skills &amp; studies</h2>
+        <ul class="skill-score">
+          {% for skill in profile.skills %}<li><span>{{ loop.index }}</span>{{ skill }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="credentials">
+        <section aria-labelledby="education-title">
+          <h3 id="education-title">Education</h3>
+          {% for item in profile.education %}
+          <article><h4>{{ item.degree }}</h4><p>{{ item.institution }}</p></article>
+          {% endfor %}
+        </section>
+        <section aria-labelledby="certifications-title">
+          <h3 id="certifications-title">Certifications</h3>
+          {% for item in profile.certifications %}
+          <article><h4>{{ item.name }}</h4><p>{{ item.issuer }}</p></article>
+          {% endfor %}
+        </section>
+      </div>
+    </section>
+
+    {% if profile.references | length %}
+    <section class="coda section-shell" aria-labelledby="coda-title">
+      <div class="section-mark" aria-hidden="true">V</div>
+      <div>
+        <p class="eyebrow">Coda</p>
+        <h2 id="coda-title">Performance notes</h2>
+        <div class="quotes">
+          {% for reference in profile.references %}
+          <figure>
+            <blockquote>“{{ reference.testimonial }}”</blockquote>
+            <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>{{ profile.basics.full_name }}</p>
+    {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">Write a note</a>{% endif %}
+  </footer>
+</body>
+</html>

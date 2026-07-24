@@ -1,0 +1,9 @@
+{
+  "slug": "interface-specimens",
+  "name": "Interface Specimens",
+  "direction": "Turn every project into a typographic and interaction specimen rather than a conventional case-study card. Alternate monumental display type, generous reading columns, live UI fragments, and concise implementation notes. Give each project its own accent color while retaining a consistent black-and-bone foundation. The result feels like an independent design studio catalog backed by serious frontend engineering.",
+  "visualMotif": "Oversized letterforms, baseline markers, component states, cursor samples, and cropped browser artifacts.",
+  "interactionIdea": "Small embedded specimens let visitors test hover, focus, loading, and responsive states directly; controls remain optional and never obstruct the written case study.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

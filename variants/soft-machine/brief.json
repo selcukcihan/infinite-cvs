@@ -1,0 +1,9 @@
+{
+  "slug": "soft-machine",
+  "name": "Soft Machine",
+  "direction": "A restrained retro-futurist interface that treats backend infrastructure as friendly machinery. Large rounded modules interlock across a warm gray canvas, combining precise technical diagrams with concise project narratives. Use charcoal, cream, faded apricot, and industrial mint, with a humanist sans for prose and compact mono labels. The tone should feel capable and approachable rather than cyberpunk.",
+  "visualMotif": "Pipes, queues, switches, ports, and softly rounded system components forming one continuous machine.",
+  "interactionIdea": "As the reader moves through projects, a thin animated route traces how data travels through each illustrated architecture; reduced-motion users see static highlighted paths.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

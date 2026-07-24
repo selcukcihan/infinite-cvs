@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.full_name }} — {{ profile.basics.current_title }}">
+  <title>{{ profile.basics.full_name }} — Cabinet of Systems</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection">Skip to collection</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="Return to top">
+      <span>CS</span><small>Permanent collection</small>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#collection">Collection</a>
+      <a href="#archive">Archive</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Cabinet of Systems <span>Archive / 01</span></p>
+        <h1 id="page-title">{{ profile.basics.full_name }}</h1>
+        <p class="title">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+          <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        <a class="view-collection" href="#collection">Enter the collection <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <figure class="portrait-vitrine">
+        <div class="portrait-frame">
+          <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+          <span class="measure measure-x" aria-hidden="true"></span>
+          <span class="measure measure-y" aria-hidden="true"></span>
+        </div>
+        <figcaption>
+          <span>Portrait study</span>
+          <span>Acc. 00—{{ profile.experience | length }}</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Gallery I</p>
+          <h2 id="collection-title">Engineered objects</h2>
+        </div>
+        <p class="section-note">A chronological study in systems, interfaces, and infrastructure.</p>
+      </header>
+
+      <div class="gallery-index" aria-label="Collection index">
+        <div>
+          <span class="index-label">Index</span>
+          <p>Filter the collection by material</p>
+        </div>
+        <div class="filter-controls" data-filter-controls aria-live="polite">
+          <span class="js-note">All artifacts are currently on view.</span>
+        </div>
+      </div>
+
+      <div class="artifacts" data-artifacts>
+        {% for item in profile.experience %}
+        <article class="artifact" id="{{ item.id }}" data-artifact data-tech="{% for tech in item.tech %}{{ tech }}{% if not loop.last %}|{% endif %}{% endfor %}">
+          <div class="accession" aria-hidden="true">
+            <span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+            <i></i>
+          </div>
+          <div class="artifact-object">
+            <div class="object-core">
+              <span>{{ item.company | first }}</span>
+            </div>
+            <div class="plinth"></div>
+          </div>
+          <div class="artifact-label">
+            <p class="catalogue-number">OBJ—{% if loop.index < 10 %}0{% endif %}{{ loop.index }} · {{ item.dates }}</p>
+            <h3>{{ item.title }}</h3>
+            <p class="maker">
+              {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }}</a>{% else %}{{ item.company }}{% endif %}
+            </p>
+            {% if item.descriptions %}
+            <ul class="curatorial-notes">
+              {% for description in item.descriptions %}<li>{{ description }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+          <aside class="technical-label" aria-label="Technical appendix">
+            <p>Technical appendix</p>
+            <ul>
+              {% for tech in item.tech %}<li>{{ tech }}</li>{% endfor %}
+            </ul>
+          </aside>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="empty-message" data-empty hidden>No artifacts match this material.</p>
+    </section>
+
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <header class="section-heading inverted">
+        <div>
+          <p class="eyebrow">Gallery II</p>
+          <h2 id="archive-title">The technical archive</h2>
+        </div>
+        <p class="section-note">Credentials, methods, and working materials.</p>
+      </header>
+
+      <div class="archive-ledger">
+        <section class="ledger-section skills" aria-labelledby="skills-title">
+          <p class="ledger-number">A / Materials</p>
+          <h3 id="skills-title">Skills</h3>
+          <ol>
+            {% for skill in profile.skills %}<li><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{{ skill }}</li>{% endfor %}
+          </ol>
+        </section>
+
+        <section class="ledger-section" aria-labelledby="education-title">
+          <p class="ledger-number">B / Provenance</p>
+          <h3 id="education-title">Education</h3>
+          {% for item in profile.education %}
+          <div class="credential">
+            <p>{{ item.degree }}</p>
+            <span>{{ item.institution }}</span>
+          </div>
+          {% endfor %}
+        </section>
+
+        <section class="ledger-section" aria-labelledby="certifications-title">
+          <p class="ledger-number">C / Authentication</p>
+          <h3 id="certifications-title">Certifications</h3>
+          {% for item in profile.certifications %}
+          <div class="credential seal">
+            <p>{{ item.name }}</p>
+            <span>{{ item.issuer }}</span>
+          </div>
+          {% endfor %}
+        </section>
+      </div>
+    </section>
+
+    {% if profile.references and profile.references.length %}
+    <section class="testimonials" aria-labelledby="testimonials-title">
+      <header>
+        <p class="eyebrow">Oral histories</p>
+        <h2 id="testimonials-title">Notes from collaborators</h2>
+      </header>
+      <div class="quotes">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote>“{{ reference.testimonial }}”</blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer id="contact">
+    <div>
+      <p class="eyebrow">Visitor enquiries</p>
+      <h2>Continue the conversation.</h2>
+    </div>
+    <address>
+      {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+      {% if profile.basics.url %}<a href="{{ profile.basics.url }}">{{ profile.basics.url }}</a>{% endif %}
+    </address>
+    <a class="back-top" href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "slug": "maintainers-field-guide",
+  "name": "The Maintainer's Field Guide",
+  "direction": "Organize the career as a precise botanical field guide to systems that grew, adapted, or required pruning. Projects receive large abstract plant silhouettes, plain-language descriptions, measurable outcomes, and compact technical taxonomy. Use moss, lichen, clay, pale yellow, and charcoal with a humane serif for reading and an understated mono for classifications.",
+  "visualMotif": "Root diagrams, branching service structures, specimen silhouettes, lifecycle rings, and small taxonomy labels.",
+  "interactionIdea": "Readers can switch diagrams among Roots, Growth, and Pruning to reveal dependencies, scaling decisions, and simplifications without changing the main narrative.",
+  "round": 2,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.current_title }} — {{ profile.basics.full_name }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="{{ profile.basics.full_name }}, home">
+      <span aria-hidden="true">■</span> {{ profile.basics.full_name }}
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#profile">Profile</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Player one / ready</p>
+        <h1 id="hero-title">{{ profile.basics.full_name }}</h1>
+        <p class="hero-role">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+          <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">View experience <span aria-hidden="true">↓</span></a>
+          <a class="button" href="mailto:{{ profile.basics.email }}">Send email</a>
+        </div>
+      </div>
+      <div class="portrait-console">
+        <div class="console-bar"><span>PORTRAIT.DAT</span><span aria-hidden="true">● ●</span></div>
+        <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+        <div class="console-status"><span>STATUS</span><strong>PROFILE LOADED</strong></div>
+      </div>
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Level map / career</p>
+          <h2 id="work-title">Selected systems,<br>all chapters.</h2>
+        </div>
+        <p class="section-index">{{ profile.experience | length }} LEVELS</p>
+      </header>
+
+      <div class="level-controls" aria-label="Experience selector controls">
+        <button type="button" class="level-button" data-direction="previous" aria-label="Previous experience">← PREV</button>
+        <p class="level-readout" aria-live="polite">Choose a level below</p>
+        <button type="button" class="level-button" data-direction="next" aria-label="Next experience">NEXT →</button>
+      </div>
+
+      <nav class="level-map" aria-label="Experience selector">
+        {% for job in profile.experience %}
+        <a href="#{{ job.id }}" data-level-link aria-label="{{ job.company }}, {{ job.title }}">
+          <span class="level-number">{{ loop.index }}</span>
+          <span class="level-company">{{ job.company }}</span>
+          <span class="level-dates">{{ job.dates }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+
+      <div class="case-studies">
+        {% for job in profile.experience %}
+        <article class="case-study" id="{{ job.id }}" data-case-study tabindex="-1">
+          <div class="case-rail" aria-hidden="true">
+            <span>LVL</span><strong>{{ loop.index }}</strong><i></i>
+          </div>
+          <div class="case-content">
+            <header class="case-header">
+              <div>
+                <p class="case-company">
+                  {% if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener noreferrer">{{ job.company }} ↗</a>{% else %}{{ job.company }}{% endif %}
+                </p>
+                <h3>{{ job.title }}</h3>
+              </div>
+              <p class="case-dates">{{ job.dates }}</p>
+            </header>
+            {% if job.descriptions %}
+            <ul class="case-achievements">
+              {% for description in job.descriptions %}<li>{{ description }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if job.tech %}
+            <ul class="tech-list" aria-label="Technologies">
+              {% for technology in job.tech %}<li>{{ technology }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="profile-section" id="profile" aria-labelledby="profile-title">
+      <header class="section-heading light-heading">
+        <div>
+          <p class="eyebrow">Inventory / capabilities</p>
+          <h2 id="profile-title">The toolkit.</h2>
+        </div>
+        <span class="achievement-stamp" aria-hidden="true">PRO<br>FILE</span>
+      </header>
+
+      <div class="profile-layout">
+        <section class="skills-panel" aria-labelledby="skills-title">
+          <div class="panel-title"><span>01</span><h3 id="skills-title">Skills unlocked</h3></div>
+          <ul class="skill-stack">
+            {% for skill in profile.skills %}
+            <li><span class="skill-pip" aria-hidden="true"></span>{{ skill }}<span class="skill-line" aria-hidden="true"></span></li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <div class="credentials">
+          <section aria-labelledby="education-title">
+            <div class="panel-title"><span>02</span><h3 id="education-title">Education</h3></div>
+            {% for item in profile.education %}
+            <article class="credential-item">
+              <p>{{ item.institution }}</p>
+              <strong>{{ item.degree }}</strong>
+            </article>
+            {% endfor %}
+          </section>
+          <section aria-labelledby="certifications-title">
+            <div class="panel-title"><span>03</span><h3 id="certifications-title">Certifications</h3></div>
+            {% for certification in profile.certifications %}
+            <article class="credential-item badge-item">
+              <span class="badge-mark" aria-hidden="true">★</span>
+              <div><p>{{ certification.issuer }}</p><strong>{{ certification.name }}</strong></div>
+            </article>
+            {% endfor %}
+          </section>
+        </div>
+      </div>
+    </section>
+
+    {% if profile.references and profile.references | length %}
+    <section class="references-section" aria-labelledby="references-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Co-op notes / references</p>
+          <h2 id="references-title">Good signals.</h2>
+        </div>
+      </header>
+      <div class="reference-track">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote>“{{ reference.testimonial }}”</blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer id="contact">
+    <div class="footer-prompt">
+      <p class="eyebrow">Continue?</p>
+      <h2>Start a conversation.</h2>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }} <span aria-hidden="true">↗</span></a>
+      {% if profile.basics.url %}<a href="{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">{{ profile.basics.url }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    <p class="footer-name">© {{ profile.basics.full_name }}</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "slug": "topographic-stack",
+  "name": "Topographic Stack",
+  "direction": "Visualize a career as terrain rather than a timeline. Broad horizontal bands represent product, platform, data, and interface work; projects rise from them like contour formations, with readable summaries anchored alongside. Use a sturdy neo-grotesk, restrained mono captions, dark forest, sandstone, pale cyan, and black. Maintain a conventional linear article flow beneath the exploratory overview.",
+  "visualMotif": "Contour lines, elevation profiles, survey markers, and layered technical strata.",
+  "interactionIdea": "Moving across the overview highlights related technologies and responsibilities across different projects; clicking a marker jumps to the corresponding accessible case-study section.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

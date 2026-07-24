@@ -1,0 +1,9 @@
+{
+  "slug": "quiet-orbit",
+  "name": "Quiet Orbit",
+  "direction": "A spacious, cinematic portfolio arranged around a single orbital navigation system. Pair oversized geometric sans-serif typography with tiny monospaced metadata. Each project occupies a calm full-viewport composition with asymmetric imagery, short outcome-led copy, and abundant negative space. Use midnight blue, soft ivory, muted lavender, and occasional phosphorescent green.",
+  "visualMotif": "Projects appear as labeled celestial bodies on thin elliptical paths, blending observatory graphics, generative geometry, and subtle pixel-level details without turning the site into a game.",
+  "interactionIdea": "Scrolling gently advances the orbital map and brings one project into focus at a time; hovering or focusing a body reveals its role, stack, and impact, while a persistent list view provides immediate accessible navigation.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, restrained; maximize variety"
+}

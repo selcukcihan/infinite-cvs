@@ -1,0 +1,25 @@
+{
+  "overall": 73,
+  "dimensions": {
+    "visualImpact": 86,
+    "readability": 54,
+    "informationDesign": 74,
+    "responsiveness": 76,
+    "originality": 85,
+    "professionalism": 79
+  },
+  "strengths": [
+    "Distinctive editorial-theatrical art direction with strong serif/sans pairing and a disciplined ivory, burgundy, black, and cyan palette.",
+    "Alternating title scenes and production notes create a coherent narrative rhythm across all employers.",
+    "Desktop and mobile layouts remain consistent without obvious clipping, while preserving the core resume content."
+  ],
+  "weaknesses": [
+    "Body copy, labels, and controls are excessively small—especially on mobile—making important engineering details difficult to read or operate.",
+    "The promised Stage/Backstage crossfade and polished customer-interface views are not meaningfully demonstrated; most projects remain typographic title cards.",
+    "Highly repetitive case-study sections and large areas of empty space weaken hierarchy, differentiation, and efficient scanning."
+  ],
+  "verdict": "A memorable and polished concept that matches the theatrical brief, but undersized content and an under-realized Stage/Backstage experience keep it from being publication-ready.",
+  "recommendation": "revise",
+  "slug": "backstage-systems",
+  "evaluatedAt": "2026-07-24T13:21:25.238Z"
+}

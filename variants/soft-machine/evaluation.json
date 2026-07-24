@@ -1,0 +1,25 @@
+{
+  "overall": 83,
+  "dimensions": {
+    "visualImpact": 90,
+    "readability": 72,
+    "informationDesign": 86,
+    "responsiveness": 76,
+    "originality": 92,
+    "professionalism": 87
+  },
+  "strengths": [
+    "Distinctive retro-futurist machinery motif closely matches the brief without becoming cyberpunk.",
+    "Strong desktop composition, palette, typography, and alternating modules create a coherent professional narrative.",
+    "Resume content is comprehensive and organized into clear experience, capabilities, testimonials, and contact sections."
+  ],
+  "weaknesses": [
+    "Mobile experience cards compress descriptions and tags into text that is too small and dense for comfortable reading.",
+    "The long pipeline dominates the page, making mobile scanning laborious and weakening hierarchy between roles.",
+    "Some decorative labels, metadata, and skill chips are undersized even on desktop."
+  ],
+  "verdict": "A polished and original portfolio with excellent brief fidelity, but its dense, undersized mobile presentation needs refinement before publication.",
+  "recommendation": "revise",
+  "slug": "soft-machine",
+  "evaluatedAt": "2026-07-24T13:08:47.342Z"
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "broadcast-workshop",
+  "name": "Broadcast Workshop",
+  "direction": "A bold but controlled portfolio inspired by public-access television graphics and modern motion-design studios. Use a modular 16:9 composition, broad color fields, large sans-serif headlines, sharp captions, and occasional grain. Projects alternate between title sequences, storyboard-like process strips, and calm white reading panels. Limit the palette to black, electric yellow, ultramarine, and off-white.",
+  "visualMotif": "Broadcast idents, framing guides, lower thirds, countdown numerals, and scene slates.",
+  "interactionIdea": "Project headers animate as brief CSS title sequences when entering the viewport, while a persistent chapter control offers immediate jumps and a no-animation mode.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

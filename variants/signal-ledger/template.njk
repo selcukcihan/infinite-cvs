@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <meta name="description" content="{{ profile.summary | striptags | truncate(160) }}">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to record</a>
+
+  <header class="masthead" aria-labelledby="page-title">
+    <div class="registration" aria-hidden="true"><span></span><span></span></div>
+    <div class="masthead-kicker">
+      <span>Professional record</span>
+      <span>Systems / practice / outcomes</span>
+    </div>
+    <div class="identity">
+      <p class="folio">SL — 001</p>
+      <h1 id="page-title">{{ profile.basics.full_name }}</h1>
+      <p class="role">{{ profile.basics.current_title }}</p>
+    </div>
+    <nav class="primary-nav" aria-label="Record sections">
+      <a href="#profile">Profile</a>
+      <a href="#ledger">Ledger</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#credentials">Credentials</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro ruled-section" id="profile" aria-labelledby="profile-heading">
+      <div class="section-label">
+        <p>00 / Abstract</p>
+        <span aria-hidden="true">⌖ 00.00</span>
+      </div>
+      <div class="intro-copy">
+        <h2 id="profile-heading">Working notes</h2>
+        <div class="summary">
+          {{ profile.summary | paragraphs }}
+        </div>
+      </div>
+      <aside class="contact-note" aria-label="Contact details">
+        <p class="annotation">Direct line</p>
+        {% if profile.basics.email %}
+          <a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>
+        {% endif %}
+        {% if profile.basics.url %}
+          <p>{{ profile.basics.url }}</p>
+        {% endif %}
+      </aside>
+    </section>
+
+    <section class="ledger ruled-section" id="ledger" aria-labelledby="ledger-heading">
+      <header class="ledger-header">
+        <div class="section-label">
+          <p>01 / Experience ledger</p>
+          <span aria-hidden="true">REF—{{ profile.experience | length }}</span>
+        </div>
+        <div>
+          <h2 id="ledger-heading">Systems built,<br>decisions recorded.</h2>
+          <p class="ledger-deck">Open any entry for implementation notes and technical coordinates.</p>
+        </div>
+      </header>
+
+      {% if profile.skills %}
+      <div class="filter-panel" data-filter-controls aria-label="Filter experience by capability">
+        <p class="annotation">Index / filter</p>
+        <div class="filter-list">
+          <button type="button" class="is-active" data-filter="all" aria-pressed="true">All entries</button>
+          {% for skill in profile.skills %}
+            <button type="button" data-filter="{{ skill | lower | escape }}" aria-pressed="false">{{ skill }}</button>
+          {% endfor %}
+        </div>
+        <p class="filter-status" data-filter-status aria-live="polite"></p>
+      </div>
+      {% endif %}
+
+      <div class="entries">
+        {% for item in profile.experience %}
+        <article class="entry" data-entry data-tech="{{ item.tech | join('||') | lower | escape }}">
+          <div class="entry-number" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</div>
+          <div class="entry-heading">
+            <p class="entry-date">{{ item.dates }}</p>
+            <h3>{{ item.title }}</h3>
+            <p class="company">
+              {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }}</a>{% else %}{{ item.company }}{% endif %}
+            </p>
+          </div>
+          <ul class="tech-index" aria-label="Technologies">
+            {% for technology in item.tech %}<li>{{ technology }}</li>{% endfor %}
+          </ul>
+          <details class="entry-detail">
+            <summary><span>Inspect entry</span><span class="detail-mark" aria-hidden="true">＋</span></summary>
+            <div class="detail-body">
+              <p class="annotation">Implementation / outcomes</p>
+              <ul>
+                {% for description in item.descriptions %}<li>{{ description }}</li>{% endfor %}
+              </ul>
+            </div>
+          </details>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="capabilities ruled-section" id="capabilities" aria-labelledby="capabilities-heading">
+      <div class="section-label">
+        <p>02 / Capability map</p>
+        <span aria-hidden="true">AXIS—{{ profile.skills | length }}</span>
+      </div>
+      <div class="capability-field">
+        <h2 id="capabilities-heading">Technical index</h2>
+        <ol class="skill-plot">
+          {% for skill in profile.skills %}
+          <li><span class="skill-coordinate">{{ loop.index }}</span><span>{{ skill }}</span></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <section class="credentials ruled-section" id="credentials" aria-labelledby="credentials-heading">
+      <div class="section-label">
+        <p>03 / Credentials</p>
+        <span aria-hidden="true">VERIFIED RECORD</span>
+      </div>
+      <div class="credentials-body">
+        <h2 id="credentials-heading">Study &amp; certification</h2>
+        <div class="credential-columns">
+          <section aria-labelledby="education-heading">
+            <h3 id="education-heading">Education</h3>
+            {% for item in profile.education %}
+            <div class="credential-item">
+              <p>{{ item.degree }}</p>
+              <p>{{ item.institution }}</p>
+            </div>
+            {% endfor %}
+          </section>
+          <section aria-labelledby="certification-heading">
+            <h3 id="certification-heading">Certifications</h3>
+            {% for item in profile.certifications %}
+            <div class="credential-item">
+              <p>{{ item.name }}</p>
+              <p>{{ item.issuer }}</p>
+            </div>
+            {% endfor %}
+          </section>
+        </div>
+      </div>
+    </section>
+
+    {% if profile.references %}
+    <section class="references ruled-section" aria-labelledby="references-heading">
+      <div class="section-label">
+        <p>04 / Field reports</p>
+        <span aria-hidden="true">WITNESS NOTES</span>
+      </div>
+      <div class="references-body">
+        <h2 id="references-heading">From the record</h2>
+        <div class="reference-list">
+          {% for reference in profile.references %}
+          <figure>
+            <blockquote><p>“{{ reference.testimonial }}”</p></blockquote>
+            <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>{{ profile.basics.full_name }} / {{ profile.basics.current_title }}</p>
+    {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">Open a correspondence</a>{% endif %}
+    <p class="coordinates" aria-hidden="true">END OF LEDGER ◉</p>
+  </footer>
+</body>
+</html>

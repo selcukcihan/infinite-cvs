@@ -1,0 +1,9 @@
+{
+  "slug": "warp-and-workflow",
+  "name": "Warp and Workflow",
+  "direction": "Represent a senior engineer's practice as a woven system: horizontal bands carry product concerns while vertical threads represent interface, API, data, infrastructure, and leadership. Case studies interrupt the textile grid with spacious editorial blocks, keeping the metaphor structural rather than decorative. Pair a soft slab serif with a clean sans in flax, indigo, rust, and muted teal.",
+  "visualMotif": "Custom SVG weave patterns generated from each project's stack, with knots marking difficult decisions and selvedge labels carrying dates and outcomes.",
+  "interactionIdea": "Hovering or tapping a thread highlights that concern across every project; an accessible filter converts the weave into a concise list for small screens.",
+  "round": 3,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

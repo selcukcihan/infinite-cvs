@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.summary | striptags | truncate(155) }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the main course</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Back to top">
+      <span class="wordmark-mark" aria-hidden="true">STK</span>
+      <span>Systems Test Kitchen</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#experience">Service</a>
+      <a href="#skills">Pantry</a>
+      <a href="#credentials">Credentials</a>
+    </nav>
+    {% if profile.basics.email %}
+      <a class="contact-link" href="mailto:{{ profile.basics.email }}">Book a table <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>Chef’s pass</span> Engineering, prepared in the open</p>
+        <h1 id="page-title">{{ profile.basics.full_name }}</h1>
+        <p class="role">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {{ profile.summary | paragraphs }}
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#experience">View the service</a>
+          {% if profile.basics.url %}
+            <a class="button secondary" href="{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+          {% endif %}
+        </div>
+      </div>
+
+      <figure class="portrait-wrap">
+        <div class="portrait-frame">
+          <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+          <span class="plate-ring" aria-hidden="true"></span>
+        </div>
+        <figcaption>
+          <span>Pass ticket</span>
+          <strong>{{ profile.basics.full_name }}</strong>
+          <small>{{ profile.basics.current_title }}</small>
+        </figcaption>
+      </figure>
+
+      <div class="service-meter" aria-hidden="true">
+        <span>Prep</span><i></i><span>Build</span><i></i><span>Refine</span><i></i><span>Serve</span>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience" aria-labelledby="experience-title">
+      <header class="section-heading">
+        <div>
+          <p class="kicker">Today’s service / selected stations</p>
+          <h2 id="experience-title">Work, plated with context.</h2>
+        </div>
+        <div class="view-control">
+          <span class="view-label">Reading order</span>
+          <button class="mise-toggle" type="button" aria-pressed="false">
+            <span class="toggle-track" aria-hidden="true"><i></i></span>
+            <span class="toggle-text">Mise en place</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="ticket-legend" aria-hidden="true">
+        <span>No.</span><span>Station</span><span>Timing</span><span>Preparation notes</span>
+      </div>
+
+      <div class="experience-list">
+        {% for role in profile.experience %}
+          <article class="case-study" id="{{ role.id }}">
+            <div class="case-number" aria-hidden="true">{{ loop.index }}</div>
+            <header class="case-header">
+              <p class="case-label">Service ticket <span>#{{ loop.index }}</span></p>
+              <h3>{{ role.title }}</h3>
+              <p class="company">
+                {% if role.url %}<a href="{{ role.url }}" target="_blank" rel="noopener noreferrer">{{ role.company }} <span aria-hidden="true">↗</span></a>{% else %}{{ role.company }}{% endif %}
+              </p>
+            </header>
+            <div class="case-timing">
+              <span>Timing</span>
+              <strong>{{ role.dates }}</strong>
+              <i aria-hidden="true"></i>
+            </div>
+            <section class="ingredients" aria-label="Ingredients">
+              <h4>Ingredients</h4>
+              <ul>
+                {% for item in role.tech %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+            </section>
+            <section class="method" aria-label="Preparation notes">
+              <h4>Preparation notes</h4>
+              <ol>
+                {% for description in role.descriptions %}
+                  <li><span aria-hidden="true">{{ loop.index }}</span><p>{{ description }}</p></li>
+                {% endfor %}
+              </ol>
+            </section>
+            <div class="ticket-edge" aria-hidden="true"></div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="pantry-section" id="skills" aria-labelledby="skills-title">
+      <div class="pantry-intro">
+        <p class="kicker">Mise en place</p>
+        <h2 id="skills-title">The working pantry</h2>
+        <p>Measured, labeled, and ready for service.</p>
+      </div>
+      <ul class="skill-shelves">
+        {% for skill in profile.skills %}
+          <li><span>{{ loop.index }}</span><strong>{{ skill }}</strong><i aria-hidden="true"></i></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="credentials-section" id="credentials" aria-labelledby="credentials-title">
+      <header class="section-heading compact">
+        <div>
+          <p class="kicker">Provenance &amp; training</p>
+          <h2 id="credentials-title">Kitchen records</h2>
+        </div>
+      </header>
+      <div class="records-grid">
+        <section class="record-block">
+          <h3>Education</h3>
+          {% for item in profile.education %}
+            <article id="{{ item.id }}">
+              <span>{{ loop.index }}</span>
+              <div><strong>{{ item.degree }}</strong><p>{{ item.institution }}</p></div>
+            </article>
+          {% endfor %}
+        </section>
+        <section class="record-block certification-block">
+          <h3>Certifications</h3>
+          {% for item in profile.certifications %}
+            <article id="{{ item.id }}">
+              <span>{{ loop.index }}</span>
+              <div><strong>{{ item.name }}</strong><p>{{ item.issuer }}</p></div>
+            </article>
+          {% endfor %}
+        </section>
+      </div>
+    </section>
+
+    {% if profile.references and profile.references.length %}
+      <section class="references-section" aria-labelledby="references-title">
+        <header>
+          <p class="kicker">Notes from the dining room</p>
+          <h2 id="references-title">After service</h2>
+        </header>
+        <div class="reference-reel">
+          {% for reference in profile.references %}
+            <figure>
+              <blockquote>“{{ reference.testimonial }}”</blockquote>
+              <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <span class="footer-mark" aria-hidden="true">STK</span>
+      <p><strong>{{ profile.basics.full_name }}</strong><br>{{ profile.basics.current_title }}</p>
+    </div>
+    <div class="footer-links">
+      {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+      {% if profile.basics.url %}<a href="{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">{{ profile.basics.url }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    <a class="back-top" href="#top">Back to the pass <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

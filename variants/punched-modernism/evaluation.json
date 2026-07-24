@@ -1,0 +1,25 @@
+{
+  "overall": 88,
+  "dimensions": {
+    "visualImpact": 94,
+    "readability": 78,
+    "informationDesign": 91,
+    "responsiveness": 84,
+    "originality": 96,
+    "professionalism": 91
+  },
+  "strengths": [
+    "Exceptionally faithful translation of punch-card modernism through perforations, registration marks, oversized numbering, machine labels, and the specified palette.",
+    "Strong editorial hierarchy keeps extensive experience, skills, credentials, and references structured and complete.",
+    "Distinctive, restrained art direction avoids generic portfolio aesthetics while remaining professionally credible."
+  ],
+  "weaknesses": [
+    "Mobile body copy, metadata, tags, and controls are frequently too small for comfortable reading.",
+    "The long single-column mobile experience becomes repetitive and requires excessive scrolling.",
+    "Some desktop micro-labels and low-contrast secondary text prioritize the visual system over immediate legibility."
+  ],
+  "verdict": "A highly original and brief-faithful portfolio whose excellent structure and professionalism are held back mainly by undersized mobile typography.",
+  "recommendation": "revise",
+  "slug": "punched-modernism",
+  "evaluatedAt": "2026-07-24T13:21:54.368Z"
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "baseline",
+  "name": "Editorial Baseline",
+  "direction": "A restrained editorial resume with strong typography and a narrow technical index.",
+  "visualMotif": "Cream paper, black ink, acid-green rules",
+  "interactionIdea": "Subtle section reveal and expandable testimonials",
+  "round": 0,
+  "seedPrompt": "Handcrafted control variant"
+}

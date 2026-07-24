@@ -1,0 +1,9 @@
+{
+  "slug": "punched-modernism",
+  "name": "Punched Modernism",
+  "direction": "Fuse mid-century data-processing artifacts with disciplined International Style typography. Oversized project numbers, offset grids, perforated edges, and sparse machine-readable fields frame concise editorial case studies. Use uncoated cream, carbon black, IBM blue, and a single mustard accent; combine a geometric sans with generous, unusually legible monospace.",
+  "visualMotif": "Punch-card holes, registration marks, batch headers, fanfold perforations, and abstract data blocks.",
+  "interactionIdea": "A Sort Deck control reorders projects by scale, interface, platform, or leadership, with the punched metadata visibly aligning into new columns.",
+  "round": 2,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

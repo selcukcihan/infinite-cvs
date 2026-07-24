@@ -1,0 +1,9 @@
+{
+  "slug": "systems-test-kitchen",
+  "name": "The Systems Test Kitchen",
+  "direction": "Frame engineering as careful preparation, coordination, and refinement rather than wizardry. A clean editorial menu introduces specialties, while project case studies resemble composed work surfaces with ingredients, process, constraints, and results clearly separated. Use stainless gray, warm paper, aubergine, herb green, and tiny flashes of chili red with a rounded humanist sans and compact receipt-style mono.",
+  "visualMotif": "Pass tickets, mise-en-place grids, timing bars, measured ingredient lists, and annotated plating diagrams translated into system architecture.",
+  "interactionIdea": "A Mise en Place toggle rearranges each case study from narrative order into Inputs, Decisions, Execution, and Outcomes for fast technical scanning.",
+  "round": 2,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

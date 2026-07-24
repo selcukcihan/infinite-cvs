@@ -1,0 +1,9 @@
+{
+  "slug": "backstage-systems",
+  "name": "Backstage Systems",
+  "direction": "Present each project as a theatrical production: the polished interface is the stage, while architecture, tooling, and operational decisions appear as visible backstage rigging. Alternate dramatic full-width title scenes with calm two-column production notes. Pair an expressive high-contrast serif with a practical sans in ink black, warm ivory, faded burgundy, and restrained electric cyan.",
+  "visualMotif": "Curtain lines, lighting plots, cue sheets, stage marks, cables, and labeled scenery flats.",
+  "interactionIdea": "A Stage/Backstage control crossfades each case study between the customer experience and the engineering machinery supporting it.",
+  "round": 2,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

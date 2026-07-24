@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.current_title }} — {{ profile.basics.full_name }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to experience</a>
+
+  <header class="masthead">
+    <div class="registration" aria-hidden="true"><span></span><span></span></div>
+    <p class="sheet-kicker">Profile archive / layered practice</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="index">SHEET 00 — PRINCIPAL</p>
+        <h1>{{ profile.basics.full_name }}</h1>
+        <p class="role">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        <nav class="contact" aria-label="Contact links">
+          {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+          {% if profile.basics.url %}<a href="{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">{{ profile.basics.url }}</a>{% endif %}
+        </nav>
+      </div>
+      <figure class="portrait-wrap">
+        <span class="portrait-note" aria-hidden="true">reference image / 1:1</span>
+        <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}" class="portrait">
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="layer-console" aria-labelledby="layer-heading">
+      <div>
+        <p class="index">VIEW CONTROL / 04 TRACES</p>
+        <h2 id="layer-heading">Inspect the layers</h2>
+      </div>
+      <div class="layer-buttons" role="group" aria-label="Toggle drawing layers">
+        <button type="button" class="layer-toggle is-on" data-layer="problem" aria-pressed="true"><b>01</b> Context</button>
+        <button type="button" class="layer-toggle is-on" data-layer="system" aria-pressed="true"><b>02</b> System</button>
+        <button type="button" class="layer-toggle is-on" data-layer="interface" aria-pressed="true"><b>03</b> Work</button>
+        <button type="button" class="layer-toggle is-on" data-layer="outcome" aria-pressed="true"><b>04</b> Detail</button>
+      </div>
+      <button type="button" class="flatten" data-flatten aria-pressed="false">Flatten for quick scan</button>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="section-title">
+        <p class="index">SERIES A / EXPERIENCE</p>
+        <h2 id="work-heading">Successive drawings</h2>
+        <p>Each sheet preserves the traces that shaped the work.</p>
+      </div>
+
+      <div class="sheet-stack">
+        {% for item in profile.experience %}
+        <article class="project-sheet" id="{{ item.id }}">
+          <div class="cross cross-a" aria-hidden="true"></div>
+          <div class="cross cross-b" aria-hidden="true"></div>
+          <header class="project-head layer" data-trace="problem">
+            <p class="sheet-number">A.{{ loop.index }}</p>
+            <div>
+              <p class="layer-label">01 / Context trace</p>
+              <h3>{{ item.title }}</h3>
+              <p class="company">
+                {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }}</a>{% else %}{{ item.company }}{% endif %}
+              </p>
+            </div>
+            <p class="dates">{{ item.dates }}</p>
+          </header>
+
+          <div class="system-layer layer" data-trace="system">
+            <p class="layer-label">02 / System notation</p>
+            <ul class="tech-list" aria-label="Technologies">
+              {% for technology in item.tech %}<li>{{ technology }}</li>{% endfor %}
+            </ul>
+          </div>
+
+          <div class="work-layer layer" data-trace="interface">
+            <p class="layer-label">03 / Work record</p>
+            <ol class="work-notes">
+              {% for description in item.descriptions %}
+              <li><span>{{ loop.index }}</span><p>{{ description }}</p></li>
+              {% endfor %}
+            </ol>
+          </div>
+
+          <footer class="detail-layer layer" data-trace="outcome">
+            <span>REV {{ loop.index }}</span>
+            <span>{{ item.company }}</span>
+            <span>ARCHIVE / {{ item.dates }}</span>
+          </footer>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="credentials" aria-labelledby="credentials-heading">
+      <div class="section-title mint-title">
+        <p class="index">SERIES B / FOUNDATIONS</p>
+        <h2 id="credentials-heading">Reference library</h2>
+      </div>
+      <div class="credential-layout">
+        <div class="credential-column">
+          <h3>Education</h3>
+          {% for item in profile.education %}
+          <article id="{{ item.id }}">
+            <p class="institution">{{ item.institution }}</p>
+            <p>{{ item.degree }}</p>
+          </article>
+          {% endfor %}
+        </div>
+        <div class="credential-column">
+          <h3>Certification</h3>
+          {% for item in profile.certifications %}
+          <article id="{{ item.id }}">
+            <p class="institution">{{ item.name }}</p>
+            <p>{{ item.issuer }}</p>
+          </article>
+          {% endfor %}
+        </div>
+        <div class="skills-column">
+          <h3>Working vocabulary</h3>
+          <ol>
+            {% for skill in profile.skills %}<li><span>{{ loop.index }}</span>{{ skill }}</li>{% endfor %}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    {% if profile.references and profile.references.length %}
+    <section class="references" aria-labelledby="references-heading">
+      <div class="section-title">
+        <p class="index">SERIES C / FIELD NOTES</p>
+        <h2 id="references-heading">Observed by collaborators</h2>
+      </div>
+      <div class="reference-strip">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote>“{{ reference.testimonial }}”</blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ profile.basics.full_name }}</p>
+    <p>{{ profile.basics.current_title }}</p>
+    {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">Start a conversation ↗</a>{% endif %}
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "slug": "full-stack-score",
+  "name": "Full-Stack Score",
+  "direction": "Compose the career as a contemporary musical score without becoming ornamental. Parallel staves carry user experience, application logic, data, and operations through time; key engineering moments appear as rests, repeats, crescendos, and resolved motifs. Conventional prose sits beside the score in a refined program-booklet layout. Use ivory, ink blue, burgundy, and muted brass with a high-contrast serif and broad, readable sans.",
+  "visualMotif": "System staves, deployment bar lines, incident fermatas, repeated architectural phrases, and compact performance notes from collaborators.",
+  "interactionIdea": "A draggable playhead moves all technical lanes together and updates a plain-language annotation panel; chapter buttons jump directly to major projects on mobile.",
+  "round": 3,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

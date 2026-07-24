@@ -1,0 +1,9 @@
+{
+  "slug": "section-elevation",
+  "name": "Section / Elevation",
+  "direction": "Render the portfolio as an architectural section through a working software system. A bold vertical cutaway separates user-facing rooms, shared product spaces, service corridors, and infrastructure foundations; conventional case studies sit beside it in generous reading columns. Use blueprint navy, plaster white, concrete gray, and safety orange with a sturdy grotesk and large, legible mono annotations.",
+  "visualMotif": "Architectural elevations, numbered callouts, material legends, load paths, and exposed utility layers.",
+  "interactionIdea": "A layer switch toggles product, frontend, backend, and operations annotations; selecting a callout scrolls to the corresponding case-study evidence.",
+  "round": 2,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

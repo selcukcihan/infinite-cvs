@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.current_title }} — {{ profile.basics.full_name }}">
+  <title>{{ profile.basics.full_name }} · {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#field-notes">Skip to field notes</a>
+
+  <header class="masthead">
+    <div class="masthead__mark" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <p class="kicker">A maintainer’s field guide · professional record</p>
+    <div class="identity">
+      <div class="identity__copy">
+        <h1>{{ profile.basics.full_name }}</h1>
+        <p class="role">{{ profile.basics.current_title }}</p>
+        <div class="summary">{{ profile.summary | paragraphs | safe }}</div>
+        <nav class="contact" aria-label="Contact">
+          {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+          {% if profile.basics.url %}<a href="{{ profile.basics.url }}">{{ profile.basics.url }}</a>{% endif %}
+        </nav>
+      </div>
+      <figure class="portrait">
+        <div class="portrait__rings" aria-hidden="true"></div>
+        <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+        <figcaption><span>Specimen</span> Maintainer / systems</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main id="field-notes">
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Plate I–{{ profile.experience | length }}</p>
+          <h2 id="guide-title">Systems in the field</h2>
+        </div>
+        <p class="section-note">A record of systems tended, adapted, and handed forward.</p>
+      </div>
+
+      <div class="lens" aria-label="Diagram lens">
+        <span class="lens__label">Diagram lens</span>
+        <div class="lens__buttons">
+          <button type="button" data-lens="roots" aria-pressed="true">Roots</button>
+          <button type="button" data-lens="growth" aria-pressed="false">Growth</button>
+          <button type="button" data-lens="pruning" aria-pressed="false">Pruning</button>
+        </div>
+        <p class="lens__status" aria-live="polite">Showing technical foundations.</p>
+      </div>
+
+      <div class="specimens">
+        {% for item in profile.experience %}
+        <article class="specimen" id="{{ item.id }}">
+          <div class="specimen__visual" aria-hidden="true">
+            <span class="plate-number">{{ loop.index if loop.index > 9 else '0' ~ loop.index }}</span>
+            <div class="plant plant--{{ (loop.index0 % 4) + 1 }}">
+              <i class="stem"></i>
+              <i class="leaf leaf--a"></i><i class="leaf leaf--b"></i>
+              <i class="leaf leaf--c"></i><i class="leaf leaf--d"></i>
+              <i class="root root--a"></i><i class="root root--b"></i><i class="root root--c"></i>
+              <i class="cut cut--a"></i><i class="cut cut--b"></i>
+            </div>
+            <span class="mode-word mode-word--roots">foundation</span>
+            <span class="mode-word mode-word--growth">canopy</span>
+            <span class="mode-word mode-word--pruning">focus</span>
+          </div>
+          <div class="specimen__body">
+            <header class="specimen__header">
+              <div>
+                <p class="taxonomy">Record {{ loop.index }} · {{ item.dates }}</p>
+                <h3>{{ item.title }}</h3>
+              </div>
+              <p class="company">{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }}<span class="external" aria-hidden="true">↗</span></a>{% else %}{{ item.company }}{% endif %}</p>
+            </header>
+            {% if item.descriptions %}
+            <ul class="observations">
+              {% for description in item.descriptions %}<li>{{ description }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if item.tech %}
+            <div class="classification">
+              <span>Technical taxonomy</span>
+              <ul>{% for technology in item.tech %}<li>{{ technology }}</li>{% endfor %}</ul>
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="understory" aria-labelledby="understory-title">
+      <div class="understory__intro">
+        <p class="eyebrow">Collected foundations</p>
+        <h2 id="understory-title">Understory</h2>
+        <div class="root-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="collections">
+        <section class="collection" aria-labelledby="skills-title">
+          <p class="collection__index">A</p>
+          <h3 id="skills-title">Working taxonomy</h3>
+          <ul class="skill-list">
+            {% for skill in profile.skills %}<li><span>{{ loop.index if loop.index > 9 else '0' ~ loop.index }}</span>{{ skill }}</li>{% endfor %}
+          </ul>
+        </section>
+
+        <div class="credentials">
+          <section class="collection" aria-labelledby="education-title">
+            <p class="collection__index">B</p>
+            <h3 id="education-title">Education</h3>
+            {% for item in profile.education %}
+            <article class="credential" id="{{ item.id }}">
+              <h4>{{ item.degree }}</h4><p>{{ item.institution }}</p>
+            </article>
+            {% endfor %}
+          </section>
+          <section class="collection" aria-labelledby="certifications-title">
+            <p class="collection__index">C</p>
+            <h3 id="certifications-title">Certifications</h3>
+            {% for item in profile.certifications %}
+            <article class="credential" id="{{ item.id }}">
+              <h4>{{ item.name }}</h4><p>{{ item.issuer }}</p>
+            </article>
+            {% endfor %}
+          </section>
+        </div>
+      </div>
+    </section>
+
+    {% if profile.references and profile.references.length %}
+    <section class="references" aria-labelledby="references-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Field annotations</p><h2 id="references-title">Notes from collaborators</h2></div>
+      </div>
+      <div class="reference-list">
+        {% for reference in profile.references %}
+        <figure class="reference">
+          <blockquote><p>“{{ reference.testimonial }}”</p></blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>{{ profile.basics.full_name }}</p>
+    <p>{{ profile.basics.current_title }}</p>
+    {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">Write a note</a>{% endif %}
+  </footer>
+</body>
+</html>

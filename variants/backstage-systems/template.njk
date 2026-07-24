@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.full_name }} — {{ profile.basics.current_title }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to production</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="{{ profile.basics.full_name }}, home">
+      <span class="wordmark-mark" aria-hidden="true">✦</span>
+      <span>{{ profile.basics.full_name }}</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#productions">Productions</a>
+      <a href="#company">Company</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="curtain curtain-left" aria-hidden="true"></div>
+      <div class="curtain curtain-right" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Portfolio · Production archive</p>
+        <h1 id="hero-title">{{ profile.basics.full_name }}</h1>
+        <p class="hero-role">{{ profile.basics.current_title }}</p>
+        <a class="cue-link" href="#productions"><span>Cue 01</span> View the work <b aria-hidden="true">↓</b></a>
+      </div>
+      <figure class="portrait-wrap">
+        <div class="focus-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+        <figcaption><span>Principal</span> {{ profile.basics.full_name }}</figcaption>
+      </figure>
+      <div class="stage-coordinate" aria-hidden="true">CL<br>00</div>
+    </section>
+
+    <section class="overture" aria-labelledby="overture-title">
+      <div>
+        <p class="section-number">00 / Overture</p>
+        <h2 id="overture-title">The work in full view.<br><em>The machinery, too.</em></h2>
+      </div>
+      <div class="summary prose">{{ profile.summary | paragraphs | safe }}</div>
+    </section>
+
+    <section class="productions" id="productions" aria-labelledby="productions-title">
+      <header class="production-header">
+        <div>
+          <p class="section-number light">01 / Selected productions</p>
+          <h2 id="productions-title">Stage / Backstage</h2>
+        </div>
+        <div class="view-switch" aria-label="Choose production view">
+          <span class="switch-label">View</span>
+          <button type="button" data-view="stage" aria-pressed="true">Stage</button>
+          <button type="button" data-view="backstage" aria-pressed="false">Backstage</button>
+        </div>
+      </header>
+
+      <div class="production-list">
+        {% for item in profile.experience %}
+        <article class="production" id="{{ item.id }}">
+          <header class="title-scene">
+            <p class="scene-index">Production {{ loop.index }}</p>
+            <div class="scene-title">
+              <h3>{{ item.company }}</h3>
+              <p>{{ item.title }}</p>
+            </div>
+            <p class="scene-date">{{ item.dates }}</p>
+          </header>
+          <div class="production-notes">
+            <section class="panel stage-panel" aria-labelledby="stage-{{ item.id }}">
+              <p class="panel-label"><span aria-hidden="true">●</span> Stage</p>
+              <h4 id="stage-{{ item.id }}">Production notes</h4>
+              {% if item.descriptions %}
+              <ul class="achievements">
+                {% for description in item.descriptions %}<li>{{ description }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+              {% if item.url %}<a class="company-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Visit production <span aria-hidden="true">↗</span></a>{% endif %}
+            </section>
+            <section class="panel backstage-panel" aria-labelledby="backstage-{{ item.id }}">
+              <p class="panel-label"><span aria-hidden="true">×</span> Backstage</p>
+              <h4 id="backstage-{{ item.id }}">Rigging &amp; systems</h4>
+              {% if item.tech %}
+              <ul class="tech-list" aria-label="Technologies">
+                {% for tech in item.tech %}<li><span>{{ loop.index }}</span>{{ tech }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+              <div class="cable" aria-hidden="true"><span></span><span></span></div>
+            </section>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="company" id="company" aria-labelledby="company-title">
+      <header>
+        <p class="section-number">02 / Company &amp; craft</p>
+        <h2 id="company-title">The repertory</h2>
+      </header>
+
+      <div class="company-grid">
+        <section class="credentials" aria-labelledby="education-title">
+          <h3 id="education-title">Training</h3>
+          {% for item in profile.education %}
+          <article>
+            <span class="stage-mark" aria-hidden="true">+</span>
+            <h4>{{ item.institution }}</h4>
+            <p>{{ item.degree }}</p>
+          </article>
+          {% endfor %}
+
+          <h3>Certifications</h3>
+          {% for item in profile.certifications %}
+          <article>
+            <span class="stage-mark" aria-hidden="true">+</span>
+            <h4>{{ item.name }}</h4>
+            <p>{{ item.issuer }}</p>
+          </article>
+          {% endfor %}
+        </section>
+
+        <section class="tooling" aria-labelledby="tooling-title">
+          <h3 id="tooling-title">Working inventory</h3>
+          <ol class="skill-cues">
+            {% for skill in profile.skills %}<li><span>Cue {{ loop.index }}</span><strong>{{ skill }}</strong></li>{% endfor %}
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    {% if profile.references %}
+    <section class="reviews" aria-labelledby="reviews-title">
+      <header>
+        <p class="section-number light">03 / House notes</p>
+        <h2 id="reviews-title">From the company</h2>
+      </header>
+      <div class="review-track">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote>“{{ reference.testimonial }}”</blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="section-number">Final cue / Contact</p>
+      <h2 id="contact-title">Let’s make<br>the next thing.</h2>
+      <div class="contact-links">
+        {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }} <span aria-hidden="true">↗</span></a>{% endif %}
+        {% if profile.basics.url %}<a href="{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">{{ profile.basics.url }} <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+      <div class="end-mark" aria-hidden="true"><span></span>END<span></span></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>{{ profile.basics.full_name }}</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

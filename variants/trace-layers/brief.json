@@ -1,0 +1,9 @@
+{
+  "slug": "trace-layers",
+  "name": "Trace Layers",
+  "direction": "Present projects as successive transparent drawings: original system, discovered constraint, proposed architecture, shipped interface, and observed result. The overall mood is calm and art-studio precise, with oversized labels and comfortably sized copy on translucent panels. Use vellum white, graphite, ultramarine, fluorescent orange, and pale mint with an elegant neo-grotesk.",
+  "visualMotif": "Registration crosses, tracing-paper overlays, ghosted previous states, revision clouds, and hand-numbered architecture sheets.",
+  "interactionIdea": "A large layer control toggles problem, system, interface, and outcome drawings independently; each case study also offers a single flattened summary for quick scanning.",
+  "round": 3,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

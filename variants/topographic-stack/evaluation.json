@@ -1,0 +1,25 @@
+{
+  "overall": 82,
+  "dimensions": {
+    "visualImpact": 88,
+    "readability": 72,
+    "informationDesign": 86,
+    "responsiveness": 76,
+    "originality": 93,
+    "professionalism": 87
+  },
+  "strengths": [
+    "Distinctive topographic motif, restrained palette, and typography closely match the brief.",
+    "Strong desktop hierarchy with an exploratory overview followed by clearly structured case-study content.",
+    "Resume data remains comprehensive and professionally presented across both layouts."
+  ],
+  "weaknesses": [
+    "Mobile body text, tags, captions, and overview labels are excessively small and compressed.",
+    "The long mobile experience section becomes monotonous and difficult to scan despite clear section markers.",
+    "Some fine contour lines, rules, and compact metadata sacrifice accessibility for visual density."
+  ],
+  "verdict": "A highly original and polished portfolio that fulfills the concept well, but mobile legibility and scanning need meaningful refinement before publication.",
+  "recommendation": "revise",
+  "slug": "topographic-stack",
+  "evaluatedAt": "2026-07-24T13:08:55.424Z"
+}

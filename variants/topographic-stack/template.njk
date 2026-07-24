@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.full_name }} — {{ profile.basics.current_title }}">
+  <title>{{ profile.basics.full_name }} · {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to terrain</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Back to top">
+      <span aria-hidden="true">⌖</span>
+      <span>{{ profile.basics.full_name }}</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#survey">Survey</a>
+      <a href="#experience">Field notes</a>
+      <a href="#archive">Archive</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-map" aria-hidden="true">
+        <span class="contour contour-a"></span>
+        <span class="contour contour-b"></span>
+        <span class="contour contour-c"></span>
+        <span class="contour contour-d"></span>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span>Career survey</span><span>Contour 001</span></p>
+        <h1 id="page-title">{{ profile.basics.full_name }}</h1>
+        <p class="title">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="mailto:{{ profile.basics.email }}">Establish contact <span aria-hidden="true">↗</span></a>
+          {% if profile.basics.url %}<span class="site-address">{{ profile.basics.url }}</span>{% endif %}
+        </div>
+      </div>
+      <figure class="portrait-wrap">
+        <div class="portrait-frame">
+          <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+        </div>
+        <figcaption><span>Subject</span><strong>{{ profile.basics.full_name }}</strong></figcaption>
+      </figure>
+    </section>
+
+    <section class="survey" id="survey" aria-labelledby="survey-title">
+      <header class="section-heading survey-heading">
+        <div>
+          <p class="eyebrow">Exploratory overview</p>
+          <h2 id="survey-title">Experience<br>topography</h2>
+        </div>
+        <p>Traverse the markers to inspect each formation. Select one to descend into its field notes.</p>
+      </header>
+
+      {% if profile.experience.length %}
+      <div class="terrain" aria-label="Experience overview">
+        <div class="terrain-key" aria-hidden="true"><span>High</span><span>Elevation / chronology</span><span>Origin</span></div>
+        <div class="terrain-field">
+          <div class="strata strata-one"><span>PRODUCT</span></div>
+          <div class="strata strata-two"><span>PLATFORM</span></div>
+          <div class="strata strata-three"><span>DATA</span></div>
+          <div class="strata strata-four"><span>INTERFACE</span></div>
+          <div class="route" aria-hidden="true"></div>
+          <ol class="survey-points">
+            {% for role in profile.experience %}
+            <li>
+              <a class="survey-marker" href="#{{ role.id }}" aria-label="View {{ role.title }} at {{ role.company }}">
+                <span class="marker-dot" aria-hidden="true"></span>
+                <span class="marker-label"><b>{{ role.company }}</b><small>{{ role.dates }}</small></span>
+              </a>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+        <p class="terrain-status" aria-live="polite">Select a survey marker</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Linear record</p>
+          <h2 id="experience-title">Field notes</h2>
+        </div>
+        <p>A conventional reading of the terrain, formation by formation.</p>
+      </header>
+
+      <div class="role-list">
+        {% for role in profile.experience %}
+        <article class="role" id="{{ role.id }}">
+          <aside class="role-index" aria-hidden="true">
+            <span>{{ loop.index }}</span>
+            <i></i>
+          </aside>
+          <div class="role-body">
+            <header class="role-header">
+              <div>
+                <p class="role-dates">{{ role.dates }}</p>
+                <h3>{{ role.title }}</h3>
+              </div>
+              {% if role.url %}
+              <a class="company" href="{{ role.url }}" target="_blank" rel="noopener noreferrer">{{ role.company }} <span aria-hidden="true">↗</span></a>
+              {% else %}
+              <p class="company">{{ role.company }}</p>
+              {% endif %}
+            </header>
+            {% if role.descriptions.length %}
+            <ul class="role-notes">
+              {% for description in role.descriptions %}<li>{{ description }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if role.tech.length %}
+            <div class="tech-list" aria-label="Technologies">
+              {% for technology in role.tech %}<span class="tech-pill">{{ technology }}</span>{% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <header class="section-heading archive-heading">
+        <div>
+          <p class="eyebrow">Base layers</p>
+          <h2 id="archive-title">Survey archive</h2>
+        </div>
+      </header>
+
+      <div class="archive-layout">
+        <section class="skill-bank" aria-labelledby="skills-title">
+          <p class="plate-number">A / Capabilities</p>
+          <h3 id="skills-title">Working materials</h3>
+          <ul>
+            {% for skill in profile.skills %}<li class="skill-item"><span>{{ skill }}</span><b aria-hidden="true">{{ loop.index }}</b></li>{% endfor %}
+          </ul>
+        </section>
+
+        <div class="credentials">
+          <section aria-labelledby="education-title">
+            <p class="plate-number">B / Education</p>
+            <h3 id="education-title">Education</h3>
+            {% for item in profile.education %}
+            <article id="{{ item.id }}">
+              <h4>{{ item.degree }}</h4>
+              <p>{{ item.institution }}</p>
+            </article>
+            {% endfor %}
+          </section>
+          <section aria-labelledby="certifications-title">
+            <p class="plate-number">C / Certification</p>
+            <h3 id="certifications-title">Certifications</h3>
+            {% for item in profile.certifications %}
+            <article id="{{ item.id }}">
+              <h4>{{ item.name }}</h4>
+              <p>{{ item.issuer }}</p>
+            </article>
+            {% endfor %}
+          </section>
+        </div>
+      </div>
+    </section>
+
+    {% if profile.references.length %}
+    <section class="references" aria-labelledby="references-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Corroborating notes</p>
+          <h2 id="references-title">Coordinates<br>confirmed</h2>
+        </div>
+      </header>
+      <div class="reference-list">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote>“{{ reference.testimonial }}”</blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <div class="footer-mark" aria-hidden="true">⌖</div>
+    <p><strong>{{ profile.basics.full_name }}</strong><br>{{ profile.basics.current_title }}</p>
+    <a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>
+    <a href="#top">Return to summit <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "slug": "contact-sheet-source-code",
+  "name": "Contact Sheet / Source Code",
+  "direction": "Treat the portfolio as a photographer's contact sheet documenting software in use rather than as a gallery of polished mockups. Rows of candid interface crops, diagrams, whiteboards, and operational artifacts lead into concise captions and substantial case-study prose. Use matte black, photographic white, cool gray, and darkroom red with neutral typography and generous image captions.",
+  "visualMotif": "Film frames, grease-pencil selections, crop marks, exposure notes, and sequences showing systems before, during, and after intervention.",
+  "interactionIdea": "Selecting a frame opens a lightweight evidence viewer pairing the artifact with context, implementation notes, and the outcome it supports.",
+  "round": 2,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

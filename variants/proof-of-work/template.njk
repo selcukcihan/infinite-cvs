@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.summary | striptags | replace('\n', ' ') | trim }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to proof</a>
+
+  <header class="masthead" id="top">
+    <div class="masthead__mark" aria-hidden="true">
+      <span>∴</span>
+      <span>Q.E.D.</span>
+    </div>
+    <div class="masthead__portrait-wrap">
+      <img class="masthead__portrait" src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+    </div>
+    <div class="masthead__copy">
+      <p class="eyebrow">A professional record, arranged as evidence</p>
+      <h1>{{ profile.basics.full_name }}</h1>
+      <p class="title">{{ profile.basics.current_title }}</p>
+      <div class="contact-line">
+        {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+        {% if profile.basics.url %}<a href="{{ profile.basics.url }}">{{ profile.basics.url }}</a>{% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="journal-layout">
+    <aside class="index" aria-label="Chapter index">
+      <p class="index__heading">Chapter index</p>
+      <nav aria-label="Page sections">
+        <ol>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#proofs">Proofs of work</a></li>
+          <li><a href="#dependencies">Dependencies</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          {% if profile.references and profile.references.length %}<li><a href="#peer-review">Peer review</a></li>{% endif %}
+        </ol>
+      </nav>
+      <div class="view-switch" aria-label="Case study detail level">
+        <button type="button" data-view="summary" aria-pressed="false">Summary</button>
+        <button type="button" data-view="complete" aria-pressed="true">Complete</button>
+      </div>
+      <p class="index__note">Select a proposition directly:</p>
+      <nav class="proof-index" aria-label="Experience index">
+        <ol>
+          {% for item in profile.experience %}
+          <li><a href="#{{ item.id }}"><span>{{ loop.index }}</span> {{ item.company }}</a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <section class="abstract" id="abstract" aria-labelledby="abstract-title">
+        <div class="section-kicker"><span>00</span> Abstract</div>
+        <h2 id="abstract-title">The premise</h2>
+        <div class="summary-copy">
+          {{ profile.summary | paragraphs }}
+        </div>
+        <span class="endmark" aria-label="End of abstract">■</span>
+      </section>
+
+      <section class="proofs" id="proofs" aria-labelledby="proofs-title">
+        <div class="section-kicker"><span>01</span> Selected record</div>
+        <h2 id="proofs-title">Proofs of work</h2>
+        <p class="section-intro">Each proposition records a context, its construction, and the resulting evidence.</p>
+
+        <div class="propositions">
+          {% for item in profile.experience %}
+          <article class="proposition" id="{{ item.id }}">
+            <header class="proposition__header">
+              <p class="proposition__number">Proposition {{ loop.index }}</p>
+              <h3>{{ item.title }}</h3>
+              <p class="proposition__context">
+                {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }}</a>{% else %}{{ item.company }}{% endif %}
+                <span aria-hidden="true">/</span> {{ item.dates }}
+              </p>
+            </header>
+
+            {% if item.descriptions and item.descriptions.length %}
+            <div class="construction">
+              <p class="proof-label">Construction &amp; result</p>
+              <ol>
+                {% for description in item.descriptions %}
+                <li>{{ description }}</li>
+                {% endfor %}
+              </ol>
+            </div>
+            {% endif %}
+
+            {% if item.tech and item.tech.length %}
+            <details class="lemma">
+              <summary>Dependency lemma <span>implementation vocabulary</span></summary>
+              <ul>
+                {% for technology in item.tech %}<li>{{ technology }}</li>{% endfor %}
+              </ul>
+            </details>
+            {% endif %}
+            <a class="backlink" href="#proofs">Return to theorem <span aria-hidden="true">↑</span></a>
+            <span class="endmark" aria-label="End of proposition">■</span>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="dependencies" id="dependencies" aria-labelledby="dependencies-title">
+        <div class="section-kicker"><span>02</span> Working set</div>
+        <h2 id="dependencies-title">Dependencies</h2>
+        <p class="section-intro">The vocabulary used to construct the proofs above.</p>
+        <ul class="skill-field">
+          {% for skill in profile.skills %}
+          <li><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="credentials" id="credentials" aria-labelledby="credentials-title">
+        <div class="section-kicker"><span>03</span> Prior lemmas</div>
+        <h2 id="credentials-title">Credentials</h2>
+        <div class="credential-columns">
+          <div>
+            <h3>Education</h3>
+            {% for item in profile.education %}
+            <article id="{{ item.id }}">
+              <p>{{ item.degree }}</p>
+              <p>{{ item.institution }}</p>
+            </article>
+            {% endfor %}
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            {% for item in profile.certifications %}
+            <article id="{{ item.id }}">
+              <p>{{ item.name }}</p>
+              <p>{{ item.issuer }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      {% if profile.references and profile.references.length %}
+      <section class="peer-review" id="peer-review" aria-labelledby="review-title">
+        <div class="section-kicker"><span>04</span> Independent verification</div>
+        <h2 id="review-title">Peer review</h2>
+        <div class="reviews">
+          {% for reference in profile.references %}
+          <figure>
+            <blockquote><p>{{ reference.testimonial }}</p></blockquote>
+            <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </main>
+  </div>
+
+  <footer>
+    <p><span aria-hidden="true">□</span> End of record</p>
+    <a href="#top">Return to first premise</a>
+  </footer>
+</body>
+</html>

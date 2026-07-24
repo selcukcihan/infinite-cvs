@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <meta name="description" content="{{ profile.summary | striptags | truncate(155) }}">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to selected work</a>
+
+  <header class="masthead">
+    <div class="loom" aria-hidden="true">
+      <span>interface</span><span>API</span><span>data</span><span>infrastructure</span><span>leadership</span>
+    </div>
+    <div class="identity">
+      <div class="portrait-wrap">
+        <img class="portrait" src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+        <span class="portrait-stitch" aria-hidden="true"></span>
+      </div>
+      <div class="intro">
+        <p class="eyebrow">Engineer / systems weaver</p>
+        <h1>{{ profile.basics.full_name }}</h1>
+        <p class="role">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        <nav class="contact" aria-label="Contact links">
+          {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">Email</a>{% endif %}
+          {% if profile.basics.url %}<a href="{{ profile.basics.url }}">Website</a>{% endif %}
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% if profile.skills and profile.skills.length %}
+    <section class="thread-index" aria-labelledby="thread-heading">
+      <div class="section-label">
+        <p>01 / Thread index</p>
+        <h2 id="thread-heading">Follow a thread through the work</h2>
+      </div>
+      <div class="thread-controls" role="group" aria-label="Highlight experience by skill">
+        <button class="thread-button is-active" type="button" data-filter="all" aria-pressed="true">All threads</button>
+        {% for skill in profile.skills %}
+          <button class="thread-button" type="button" data-filter="{{ skill | lower }}" aria-pressed="false">{{ skill }}</button>
+        {% endfor %}
+      </div>
+      <p class="filter-status" aria-live="polite"></p>
+    </section>
+    {% endif %}
+
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="section-label work-label">
+        <p>02 / The weave</p>
+        <h2 id="work-heading">Experience, edge to edge</h2>
+      </div>
+      <div class="project-weave">
+      {% for job in profile.experience %}
+        <article class="project" id="{{ job.id }}">
+          <div class="selvedge">
+            <span>{{ loop.index }}</span>
+            <p>{{ job.dates }}</p>
+          </div>
+          <div class="pattern" aria-hidden="true">
+            <svg viewBox="0 0 180 100" preserveAspectRatio="none">
+              <path class="warp" d="M18 0v100M54 0v100M90 0v100M126 0v100M162 0v100"/>
+              {% for tech in job.tech %}
+                <path class="weft weft-{{ loop.index % 3 }}" d="M0 {{ 5 + loop.index0 * (90 / job.tech.length) }} C45 {{ 12 + loop.index0 * (90 / job.tech.length) }},135 {{ loop.index0 * (90 / job.tech.length) }},180 {{ 5 + loop.index0 * (90 / job.tech.length) }}"/>
+                {% if loop.index is odd %}<circle class="knot" cx="{{ 18 + (loop.index0 % 5) * 36 }}" cy="{{ 5 + loop.index0 * (90 / job.tech.length) }}" r="3"/>{% endif %}
+              {% endfor %}
+            </svg>
+          </div>
+          <div class="project-copy">
+            <header>
+              <p class="company">{% if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener noreferrer">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}</p>
+              <h3>{{ job.title }}</h3>
+            </header>
+            {% if job.descriptions %}
+            <ul class="outcomes">
+              {% for description in job.descriptions %}<li>{{ description }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if job.tech %}
+            <ul class="stack" aria-label="Technologies">
+              {% for tech in job.tech %}<li data-tech="{{ tech | lower }}">{{ tech }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+      </div>
+    </section>
+
+    <section class="credentials" aria-labelledby="credentials-heading">
+      <div class="section-label">
+        <p>03 / Foundation</p>
+        <h2 id="credentials-heading">Study &amp; credentials</h2>
+      </div>
+      <div class="credential-lines">
+        {% for item in profile.education %}
+        <article>
+          <span class="credential-type">Education</span>
+          <h3>{{ item.degree }}</h3>
+          <p>{{ item.institution }}</p>
+        </article>
+        {% endfor %}
+        {% for item in profile.certifications %}
+        <article>
+          <span class="credential-type">Certification</span>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.issuer }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if profile.references and profile.references.length %}
+    <section class="references" aria-labelledby="references-heading">
+      <div class="section-label">
+        <p>04 / Field notes</p>
+        <h2 id="references-heading">From collaborators</h2>
+      </div>
+      <div class="quotes">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote><p>“{{ reference.testimonial }}”</p></blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>{{ profile.basics.full_name }}</p>
+    <p>{{ profile.basics.current_title }}</p>
+    {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+  </footer>
+</body>
+</html>

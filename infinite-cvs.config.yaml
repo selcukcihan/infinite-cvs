@@ -1,0 +1,19 @@
+profile:
+  source: https://raw.githubusercontent.com/selcukcihan/selcukcihan.github.io/main/candidate-profile.yaml
+  local: candidate-profile.yaml
+
+site:
+  base_url: https://resume.selcukcihan.com
+
+agents:
+  command: pi
+  planner_model: null
+  generator_model: null
+  judge_model: null
+  thinking: medium
+  concurrency: 2
+  timeout_minutes: 10
+
+generation:
+  retries: 2
+  variants_per_planning_batch: 12

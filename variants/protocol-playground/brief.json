@@ -1,0 +1,9 @@
+{
+  "slug": "protocol-playground",
+  "name": "Protocol Playground",
+  "direction": "Present the portfolio as exceptionally polished API documentation with a playful edge. A persistent left index lists endpoints such as /about, /projects, and /experience; the main pane explains each project in clear editorial prose; a right pane shows formatted JSON containing role, stack, constraints, and outcomes. Use a clean grotesk, highly legible monospace, white space, cobalt blue, and sparing coral status markers.",
+  "visualMotif": "Request and response pairs, schema trees, status codes, and small test-pass indicators.",
+  "interactionIdea": "Selecting an endpoint scrolls to its section while the JSON pane updates; readers can toggle each case study between overview, architecture, and results.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

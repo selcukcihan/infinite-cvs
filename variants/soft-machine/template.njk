@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.full_name }} — {{ profile.basics.current_title }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main signal</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="{{ profile.basics.full_name }} — home">
+      <span class="brand-light" aria-hidden="true"></span>
+      <span>{{ profile.basics.full_name }}</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#experience">Work</a>
+      <a href="#capabilities">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">SYS.01</span> Profile interface</p>
+        <h1 id="page-title">{{ profile.basics.full_name }}</h1>
+        <p class="role">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        <div class="hero-actions">
+          {% if profile.basics.email %}
+            <a class="button primary" href="mailto:{{ profile.basics.email }}">Open a channel</a>
+          {% endif %}
+          {% if profile.basics.url %}
+            <a class="button secondary" href="https://{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="portrait-machine" aria-label="Profile terminal">
+        <div class="machine-top">
+          <span>OPERATOR</span>
+          <span class="status">ONLINE</span>
+        </div>
+        <div class="portrait-wrap">
+          <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+          <span class="scanline" aria-hidden="true"></span>
+        </div>
+        <div class="machine-console" aria-hidden="true">
+          <span class="dial"></span>
+          <span class="console-line"></span>
+          <span class="console-line short"></span>
+          <span class="switch"></span>
+        </div>
+      </div>
+
+      <div class="hero-pipe" aria-hidden="true">
+        <span class="pipe-dot"></span>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience" aria-labelledby="experience-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">SYS.02</span> Routed history</p>
+          <h2 id="experience-title">Experience pipeline</h2>
+        </div>
+        <p class="section-note">Each module is a working stage in the system.</p>
+      </header>
+
+      <div class="pipeline">
+        {% for job in profile.experience %}
+          <article class="job" id="{{ job.id }}">
+            <div class="job-route" aria-hidden="true">
+              <span class="port input"></span>
+              <span class="route-track"><span class="route-signal"></span></span>
+              <span class="port output"></span>
+            </div>
+            <div class="job-head">
+              <span class="sequence">0{{ loop.index }}</span>
+              <div>
+                <p class="job-dates">{{ job.dates }}</p>
+                <h3>{{ job.title }}</h3>
+                {% if job.url %}
+                  <a class="company" href="{{ job.url }}" target="_blank" rel="noopener noreferrer">{{ job.company }} <span aria-hidden="true">↗</span></a>
+                {% else %}
+                  <p class="company">{{ job.company }}</p>
+                {% endif %}
+              </div>
+            </div>
+            <div class="job-body">
+              {% if job.descriptions %}
+                <ul class="job-details">
+                  {% for description in job.descriptions %}
+                    <li>{{ description }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if job.tech %}
+                <ul class="tech-list" aria-label="Technologies">
+                  {% for technology in job.tech %}
+                    <li>{{ technology }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">SYS.03</span> Control surface</p>
+          <h2 id="capabilities-title">Capabilities</h2>
+        </div>
+      </header>
+
+      <div class="control-panel">
+        <div class="skills-panel">
+          <p class="panel-label">Available channels</p>
+          <ul class="skill-bank">
+            {% for skill in profile.skills %}
+              <li><span class="skill-led" aria-hidden="true"></span>{{ skill }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="credentials-panel">
+          <div class="credential-group">
+            <p class="panel-label">Education</p>
+            {% for item in profile.education %}
+              <article class="credential" id="{{ item.id }}">
+                <span aria-hidden="true">EDU</span>
+                <h3>{{ item.degree }}</h3>
+                <p>{{ item.institution }}</p>
+              </article>
+            {% endfor %}
+          </div>
+          <div class="credential-group">
+            <p class="panel-label">Certification</p>
+            {% for item in profile.certifications %}
+              <article class="credential" id="{{ item.id }}">
+                <span aria-hidden="true">CERT</span>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.issuer }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% if profile.references %}
+      <section class="references" aria-labelledby="references-title">
+        <header class="section-heading">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true">SYS.04</span> Field reports</p>
+            <h2 id="references-title">Trusted transmissions</h2>
+          </div>
+        </header>
+        <div class="reference-feed">
+          {% for reference in profile.references %}
+            <figure>
+              <blockquote><p>“{{ reference.testimonial }}”</p></blockquote>
+              <figcaption>
+                <strong>{{ reference.name }}</strong>
+                <span>{{ reference.title }}</span>
+              </figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </main>
+
+  <footer id="contact">
+    <div class="footer-socket" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="eyebrow"><span aria-hidden="true">SYS.05</span> Direct connection</p>
+    <h2>Let’s route something useful.</h2>
+    {% if profile.basics.email %}
+      <a class="email-link" href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>
+    {% endif %}
+    <div class="footer-bottom">
+      <span>{{ profile.basics.full_name }}</span>
+      <span>{{ profile.basics.current_title }}</span>
+    </div>
+  </footer>
+</body>
+</html>

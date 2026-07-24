@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-view="combined">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of {{ profile.basics.full_name }} — {{ profile.basics.current_title }}">
+  <title>{{ profile.basics.full_name }} — {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to experience</a>
+
+  <header class="masthead">
+    <div class="masthead__rule" aria-hidden="true"><span>R</span><span>V</span></div>
+    <div class="identity">
+      <p class="eyebrow">Product engineer / two-sided practice</p>
+      <h1>{{ profile.basics.full_name }}</h1>
+      <p class="role">{{ profile.basics.current_title }}</p>
+      <div class="contact-line">
+        {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }}</a>{% endif %}
+        {% if profile.basics.url %}<a href="{{ profile.basics.url }}">{{ profile.basics.url }}</a>{% endif %}
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="portrait__frame">
+        <img src="{{ assets.profile_image }}" alt="Portrait of {{ profile.basics.full_name }}">
+      </div>
+      <figcaption><span>01</span> Interface / infrastructure</figcaption>
+    </figure>
+    <div class="statement">
+      {% for paragraph in profile.summary | paragraphs %}
+        <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+  </header>
+
+  <nav class="view-switch" aria-label="Choose portfolio view">
+    <span class="view-switch__label">Read the work as</span>
+    <div class="segments" role="group" aria-label="Portfolio side">
+      <button type="button" data-view="recto" aria-pressed="false"><span aria-hidden="true">○</span> Frontend</button>
+      <button type="button" data-view="runtime" aria-pressed="false"><span aria-hidden="true">●</span> Runtime</button>
+      <button type="button" data-view="combined" aria-pressed="true"><span aria-hidden="true">◎</span> Combined</button>
+    </div>
+  </nav>
+
+  <main id="work">
+    <section class="work" aria-labelledby="work-title">
+      <header class="section-lede">
+        <p class="folio">Selected record / full chronology</p>
+        <h2 id="work-title">One action.<br>Two visible systems.</h2>
+        <p class="legend"><span>Recto</span> behavior &amp; outcomes <i aria-hidden="true"></i> <span>Verso</span> execution &amp; tools</p>
+      </header>
+
+      <div class="chronology">
+        {% for item in profile.experience %}
+        <article class="case" id="{{ item.id }}" data-case>
+          <header class="case__heading">
+            <span class="case__index">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+            <div>
+              <p class="case__dates">{{ item.dates }}</p>
+              <h3>{{ item.title }}</h3>
+              {% if item.url %}<a class="company" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }} <span aria-hidden="true">↗</span></a>{% else %}<p class="company">{{ item.company }}</p>{% endif %}
+            </div>
+          </header>
+
+          <div class="case__spread">
+            <section class="face face--recto" data-face="recto" aria-labelledby="recto-{{ item.id }}">
+              <p class="face__kicker"><span>R</span> Frontend / effect</p>
+              <h4 id="recto-{{ item.id }}">What changed for people</h4>
+              {% if item.descriptions %}
+              <ol class="outcomes">
+                {% for description in item.descriptions %}<li><span>{{ loop.index }}</span>{{ description }}</li>{% endfor %}
+              </ol>
+              {% endif %}
+            </section>
+
+            <div class="trace" aria-hidden="true"><span></span><b>{{ loop.index }}</b><span></span></div>
+
+            <section class="face face--verso" data-face="runtime" aria-labelledby="verso-{{ item.id }}">
+              <p class="face__kicker"><span>V</span> Runtime / method</p>
+              <h4 id="verso-{{ item.id }}">What made it run</h4>
+              {% if item.tech %}
+              <ul class="tech-list">
+                {% for technology in item.tech %}<li><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{{ technology }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+            </section>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="index" aria-labelledby="index-title">
+      <header class="index__header">
+        <p class="folio">Reference table</p>
+        <h2 id="index-title">The working index</h2>
+      </header>
+
+      <div class="index__layout">
+        <section class="index-block index-block--skills">
+          <h3>Capabilities <span>{{ profile.skills | length }}</span></h3>
+          <ol>
+            {% for skill in profile.skills %}<li><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{{ skill }}</li>{% endfor %}
+          </ol>
+        </section>
+
+        <div class="credentials">
+          <section class="index-block">
+            <h3>Education</h3>
+            {% for item in profile.education %}
+            <article id="{{ item.id }}">
+              <p>{{ item.degree }}</p>
+              <strong>{{ item.institution }}</strong>
+            </article>
+            {% endfor %}
+          </section>
+
+          <section class="index-block">
+            <h3>Certification</h3>
+            {% for item in profile.certifications %}
+            <article id="{{ item.id }}">
+              <p>{{ item.name }}</p>
+              <strong>{{ item.issuer }}</strong>
+            </article>
+            {% endfor %}
+          </section>
+        </div>
+      </div>
+    </section>
+
+    {% if profile.references and profile.references.length %}
+    <section class="voices" aria-labelledby="voices-title">
+      <header>
+        <p class="folio">Peer review / field notes</p>
+        <h2 id="voices-title">Signals from the other side</h2>
+      </header>
+      <div class="voices__rail">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote>“{{ reference.testimonial }}”</blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>{{ profile.basics.full_name }}</p>
+    <p>Recto / Runtime <span aria-hidden="true">↔</span></p>
+    {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">Start a conversation</a>{% endif %}
+  </footer>
+</body>
+</html>

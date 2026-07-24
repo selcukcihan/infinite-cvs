@@ -1,0 +1,229 @@
+schema_version: 1
+
+basics:
+  full_name: "Selçuk Cihan"
+  current_title: "Senior Software Engineer | Backend, Platform & Cloud"
+  email: "selcukcihan@gmail.com"
+  url: "selcukcihan.com"
+
+summary: |
+  Senior software engineer with 17+ years of experience building distributed systems.
+
+  Former Amazon Software Development Engineer with hands-on experience across Node.js, Python, AWS, GCP, serverless architectures and observability.
+  
+  Trusted in multi-year remote contracts to own ambiguous problems from architecture and implementation to operations and mentoring. Based in Istanbul (UTC+3).
+
+experience:
+  - id: "rtic-outdoors-senior-software-engineer"
+    title: "Senior Software Engineer"
+    company: "RTIC Outdoors"
+    dates: "2023 - 2026"
+    url: "https://rticoutdoors.com"
+    tech:
+      - "Scala"
+      - "Spring"
+      - "Kubernetes"
+      - "Postgres"
+      - "Google Cloud"
+      - "DataDog"
+    descriptions:
+      - "Created mobile device management tools to support warehouse ops, reducing manual device setup and improving reliability across Android-based workflows."
+      - "Automated warehouse operations such as processing returns, customization of products and workflows, resulting in more efficient use of resources."
+      - "Expanded backend observability, giving engineering & operations teams more visibility into failures affecting warehouse."
+
+  - id: "serverless-inc-senior-software-engineer"
+    title: "Senior Software Engineer"
+    company: "Serverless Inc."
+    dates: "2022 - 2023"
+    url: "https://serverless.com"
+    tech:
+      - "Python"
+      - "Serverless"
+      - "Lambda"
+      - "AWS"
+    descriptions:
+      - "Created the Python AWS Lambda SDK for Serverless Console, an observability platform for applications running on AWS Lambda."
+      - "Owned release coordination & backward compatibility of the SDK, supporting dependable adoption among customers."
+
+  - id: "tellimer-senior-software-engineer"
+    title: "Senior Software Engineer"
+    company: "Tellimer"
+    dates: "2019 - 2022"
+    url: "https://tellimer.com"
+    tech:
+      - "TypeScript"
+      - "Python"
+      - "Serverless"
+      - "Lambda"
+      - "API Gateway"
+      - "DynamoDB"
+      - "Stripe"
+      - "EventBridge"
+      - "AppSync"
+      - "Cognito"
+      - "Datadog"
+      - "Node.js"
+    descriptions:
+      - "Created serverless backends on AWS using Node.js & Python for multiple products, including a machine-learning SAAS application and a substack-like platform for financial writers."
+      - "Designed customer-facing GraphQL APIs, serverless execution orchestration, data-ingestion workflows and priority-queue services for mission-critical financial products."
+      - "Delivered analytics, article recommendation, summarization, and automated sitemap capabilities for customer-facing products on tellimer.com"
+      - "Led architecture/design sessions, clarified ambiguous requirements, mentored engineers and reviewed technical documentation."
+      - "Improved production monitoring & operational excellence across distributed systems."
+
+  - id: "toptal-senior-software-engineer"
+    title: "Senior Software Engineer"
+    company: "Toptal"
+    dates: "2018 - 2019"
+    url: "https://toptal.com"
+    tech:
+      - "Python"
+      - "Serverless"
+      - "Lambda"
+      - "API Gateway"
+      - "DynamoDB"
+      - "VPC"
+      - "SQS"
+      - "CloudWatch"
+      - "S3"
+      - "CloudFront"
+    descriptions:
+      - "Developed a public facing REST API, fully serverless on AWS, serving hundreds of thousands of customers."
+      - "Reduced AWS bill by more than 50% through architecture and resource-usage optimizations."
+      - "Mentored developers and reviewed design documents for reliability & maintainability."
+
+  - id: "amazon-software-engineer"
+    title: "Software Development Engineer"
+    company: "Amazon"
+    dates: "2017 - 2018"
+    url: "https://amazon.com"
+    tech:
+      - "Python"
+      - "Distributed Systems"
+      - "AWS"
+      - "Java"
+      - "DynamoDB"
+      - "Service Orchestration"
+      - "SQS"
+      - "CloudWatch"
+      - "S3"
+      - "Kinesis"
+    descriptions:
+      - "Developed and maintained the orchestration platform that powers Amazon’s product catalog."
+      - "Executed zero-downtime migrations across several web services and retired legacy services that constrained catalog growth."
+
+  - id: "intertech-senior-software-engineer"
+    title: "Senior Software Engineer"
+    company: "Intertech"
+    dates: "2013 - 2017"
+    url: "https://intertech.com.tr"
+    tech:
+      - "Microsoft .Net"
+      - "C#"
+      - "MSSQL"
+      - "ElasticSearch"
+      - "JavaScript"
+    descriptions:
+      - "Supported the workflow engine serving banking applications such as loans, customer complaints etc."
+      - "Designed a workforce management system that empowers the bank’s operation center."
+
+  - id: "ziraat-teknoloji-software-development-engineer"
+    title: "Software Development Engineer"
+    company: "Ziraat Teknoloji"
+    dates: "2011 - 2013"
+    url: "https://ziraatteknoloji.com"
+    tech:
+      - "Microsoft .NET"
+      - "C#"
+      - "WinForms"
+      - "WPF"
+      - "Oracle"
+    descriptions:
+      - "Implemented workflow engine running on top of Oracle, serving over 100,000 workflow instances daily."
+      - "Served as scrum master and mentored junior developers."
+
+  - id: "airties-software-development-engineer"
+    title: "Software Development Engineer"
+    company: "AirTies"
+    dates: "2009 - 2010"
+    url: "https://airties.com"
+    tech:
+      - "C"
+      - "C++"
+      - "Embedded Linux"
+      - "RTSP"
+      - "Teletext"
+      - "IPTV"
+    descriptions:
+      - "Developed solutions for IPTV products in C & C++."
+      - "Implemented teletext and RTSP parsers along with closed captioning and subtitles for IPTV."
+
+education:
+  - id: "bogazici-university-computer-science"
+    institution: "Boğaziçi University"
+    degree: "BS. & MS. in Computer Science"
+
+certifications:
+  - id: "aws-certified-solutions-architect-professional"
+    name: "AWS Certified Solutions Architect - Professional"
+    issuer: "Amazon Web Services"
+
+skills:
+  - "TypeScript"
+  - "Node.js"
+  - "Python"
+  - "Java/Scala"
+  - "SQL/NoSQL"
+  - "REST/GraphQL"
+  - "AWS"
+  - "GCP"
+  - "Cloudflare"
+  - "Serverless"
+  - "Distributed Systems"
+  - "React"
+
+references:
+  - name: "Daniel Vliegenthart"
+    title: "Team Lead, Tellimer"
+    contact: "daniel.vliegenthart@gmail.com"
+    testimonial: "I've been most impressed by his exceptional ability to tackle every phase of software development with in-depth knowledge, confidence and clear communication. I cannot emphasize enough how good Selcuk is at communicating in a clear and structured manner."
+    fullTestimonial: "Through this letter, I wish to outline Selcuk Cihan’s responsibilities during his time working on Parsel.ai and certify his excellence as senior software development engineer.\n\nI had the pleasure of working closely with Selcuk for almost 3 years, starting in January 2020, during which he has proven his capabilities in every single aspect of his role at our company.\n\nDuring his time at Parsel.ai, he has worked on various mission-critical software systems, from customer-facing graphQL APIs, to complex serverless execution orchestration on AWS, data monitoring, priority queue implementation and microservice design and implementation in general.\n\nI’ve been most impressed by his exceptional ability to tackle every phase of software development with in-depth knowledge, confidence and clear communication. This starts with his incredible analytical thinking and how he structures this thought process into concrete requirements, expectations, considerations and specifications. I cannot emphasize enough how good Selcuk is at communicating in a clear and structured manner. Github issues, pull-request descriptions and code documentation were always clearly outlined, with the right level of detail to convey all critical information to his peers. He has also been pivotal in tackling new features and projects where the requirements were not yet clearly defined, to guide the team from brainstorming, to feature delivery, to maintenance and monitoring.\n\nBeyond the requirements stage, Selcuk has shown again and again that he thrives in all areas of the software implementation phase. His coding style is stellar, his expertise in various programming languages, including Python, JavaScript and TypeScript, is extensive and his knowledge of testing is top-tier. Furthermore, the entire team relied on Selcuk’s deep knowledge of AWS services, integrations and new feature releases.\n\nI can highly recommend Selcuk for any future ventures in his field of expertise."
+  - name: "Ian Watt"
+    title: "Co-founder, Tellimer"
+    contact: "ian.watt@tellimer.com"
+    testimonial: "He was the perfect remote contractor in many ways. His communication skills are top, he is very much a self-starter who can get stuck in on work with minimal guidance or oversight, and his code quality (and documentation!) is exceptional."
+    fullTestimonial: "We brought Selçuk on as a contractor almost three years ago at Tellimer. The fact that he was with us until very recently is a testament to the quality of his work product and his commitment as an engineer. He was the perfect remote contractor in many ways. His communication skills are top, he is very much a self-starter who can get stuck in on work with minimal guidance or oversight, and his code quality (and documentation!) is exceptional. After a few weeks of working with us, everyone on the team considered him an honorary core team member.\n\nSelçuk was the most experienced/knowledgeable AWS engineer on our team. Whenever we encountered a thorny issue or had a service that needed to be built where time-to-market and stability were paramount, Selçuk was the first engineer selected to implement it.\n\nAs a company, we have been moving away from remote contractors toward full-time, local hires, but if we weren't, Selçuk would still be on the team!"
+  - name: "Erdem Kurul"
+    title: "Software Development Manager, Intertech"
+    contact: "erdemkurul@gmail.com"
+    testimonial: "Selçuk is a quick learner, he approaches problems systematically and understands the business and customer needs. He is very detail-oriented, and a hard worker. You can trust him with the most challenging issues."
+  - name: "Decebal Dobrica"
+    title: "Software Architect, Tellimer"
+    contact: "github.com/decebal"
+    testimonial: "I had the pleasure to manage and to work with Selcuk Cihan for the past 2 years while at Tellimer. He rose brilliantly to all challenges thrown at him both technically and communication wise. I would say his superpower is his communications skills, both writing and talking."
+    fullTestimonial: "I had the pleasure to manage and to work with Selcuk Cihan for the past 2 years while at Tellimer. He rose brilliantly to all challenges thrown at him both technically and communication wise. I would say his superpower is his communications skills, both writing and talking. As a manager I had very little to ask of him as he is independent and knows how to exercise his ownership of a technical product by documenting the developments, the current state, technical debt and possible improvements to a system he works on. I relied heavily on his ever improving know-how around aws technologies in particular, but not exclusively, using typescript/javascript sdks."
+
+career_preferences:
+  employment_types:
+    - "contract"
+  base_time_zone: "UTC+3"
+  overlap_availability:
+    time_zone: "UTC+3"
+    start_time: "08:00"
+    end_time: "23:00"
+  commercial_terms:
+    contract_models:
+      - "B2B"
+    payment_currency: "USD"
+    hourly_rate: 100
+  team_environments:
+    - "Autonomy"
+    - "End-to-end ownership"
+    - "Async communication"
+
+generation_preferences:
+  max_length: "one_page"
+  include_projects: "only_when_helpful"
+  tone_preferences:
+    - "direct"
+    - "specific"
+    - "impact-oriented"

@@ -1,0 +1,9 @@
+{
+  "slug": "cabinet-of-systems",
+  "name": "Cabinet of Systems",
+  "direction": "Frame the portfolio as a contemporary museum collection of engineered objects. Projects appear in spacious vitrines with numbered labels, one strong image or diagram, a short curatorial summary, and a clearly separated technical appendix. Pair an elegant serif with a neutral sans, using chalk white, deep aubergine, oxidized copper, and subdued stone.",
+  "visualMotif": "Museum plinths, accession numbers, archival labels, measured silhouettes, and carefully lit digital artifacts.",
+  "interactionIdea": "A gallery index filters works by system type, while opening an artifact reveals a focused detail view with process images and implementation notes.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

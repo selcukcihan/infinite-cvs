@@ -1,0 +1,9 @@
+{
+  "slug": "recto-runtime",
+  "name": "Recto / Runtime",
+  "direction": "Build the portfolio around the two visible faces of product engineering. Recto presents polished interfaces, user behavior, and design decisions; verso exposes services, data models, reliability work, and operational tradeoffs. Desktop uses a confident two-page editorial spread, while mobile provides an obvious segmented switch rather than collapsing both sides into one long stream. Use bright paper, charcoal, ultramarine, and restrained apricot with large humanist typography.",
+  "visualMotif": "Paired recto-verso pages connected by aligned annotations, shared identifiers, and thin lines tracing a user action into its backend execution.",
+  "interactionIdea": "A Frontend / Runtime switch preserves the reader's position while flipping every project to its corresponding face; a third Combined view overlays the connection points.",
+  "round": 3,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

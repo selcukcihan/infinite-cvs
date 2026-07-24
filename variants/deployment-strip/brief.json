@@ -1,0 +1,9 @@
+{
+  "slug": "deployment-strip",
+  "name": "The Deployment Strip",
+  "direction": "Tell engineering stories through disciplined four-panel sequences rather than conventional project cards. Each project moves through setup, complication, intervention, and measurable outcome, followed by a sober technical appendix. Illustration is limited to geometric diagrams, expressive arrows, and one recurring deadpan robot operator. Use heavy grotesk headlines, highly legible speech text, black, bone, electric cyan, and safety yellow.",
+  "visualMotif": "Editorial comic panels, deployment captions, diagrammatic sound effects, and post-incident epilogues drawn with consistent technical linework.",
+  "interactionIdea": "Readers can advance one project at a time with large panel controls or open a scan-friendly index; mobile displays swipeable panels with visible progress and a no-animation fallback.",
+  "round": 3,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

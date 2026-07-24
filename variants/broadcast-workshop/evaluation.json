@@ -1,0 +1,25 @@
+{
+  "overall": 78,
+  "dimensions": {
+    "visualImpact": 88,
+    "readability": 71,
+    "informationDesign": 75,
+    "responsiveness": 70,
+    "originality": 90,
+    "professionalism": 81
+  },
+  "strengths": [
+    "Distinctive broadcast-inspired identity with disciplined color, framing, and typography.",
+    "Strong hero treatment and consistent modular visual system across both breakpoints.",
+    "Resume content appears comprehensive, with skills, experience, education, certification, and testimonials."
+  ],
+  "weaknesses": [
+    "Desktop experience cards occupy a narrow column beside excessive empty space, weakening hierarchy and scanability.",
+    "Mobile layout retains large vertical gaps and becomes unnecessarily long, suggesting incomplete responsive reflow.",
+    "Small captions, tags, navigation, and dense body copy compromise readability, especially on mobile."
+  ],
+  "verdict": "A memorable and well-controlled concept that fulfills the visual brief, but spacing and type-scale issues prevent the resume content from feeling fully polished and accessible.",
+  "recommendation": "revise",
+  "slug": "broadcast-workshop",
+  "evaluatedAt": "2026-07-24T13:07:55.155Z"
+}

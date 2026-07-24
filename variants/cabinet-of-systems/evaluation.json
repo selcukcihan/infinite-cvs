@@ -1,0 +1,25 @@
+{
+  "overall": 83,
+  "dimensions": {
+    "visualImpact": 87,
+    "readability": 76,
+    "informationDesign": 84,
+    "responsiveness": 81,
+    "originality": 85,
+    "professionalism": 90
+  },
+  "strengths": [
+    "Strong museum-catalog art direction with accession numbers, vitrines, archival labels, and a disciplined aubergine/stone palette.",
+    "Clear sectional hierarchy separates engineered work, technical archive, testimonials, and contact information.",
+    "Desktop and mobile compositions remain coherent and preserve the full career narrative."
+  ],
+  "weaknesses": [
+    "Mobile body copy, metadata, and filter labels are excessively small, weakening accessibility and scanability.",
+    "Repeated lettered polygon artifacts feel templated and do not provide the distinctive project imagery or technical diagrams requested by the brief.",
+    "The long sequence of nearly identical entries creates visual monotony and makes individual companies and accomplishments harder to distinguish quickly."
+  ],
+  "verdict": "A polished, distinctive portfolio that convincingly adopts the museum brief, but tiny mobile typography and repetitive placeholder-like artifacts keep it from being publication-ready.",
+  "recommendation": "revise",
+  "slug": "cabinet-of-systems",
+  "evaluatedAt": "2026-07-24T13:07:50.960Z"
+}

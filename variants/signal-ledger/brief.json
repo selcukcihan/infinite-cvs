@@ -1,0 +1,9 @@
+{
+  "slug": "signal-ledger",
+  "name": "Signal Ledger",
+  "direction": "A dense editorial portfolio inspired by engineering notebooks and financial broadsheets. Use a narrow serif for headlines, a precise grotesk for body copy, and monospace annotations. Structure the page as a strict multi-column grid with numbered projects, compact impact metrics, and generous rules rather than cards. Keep the palette to warm paper, near-black ink, and one restrained vermilion accent.",
+  "visualMotif": "Schematics, margin notes, registration marks, tiny coordinate labels, and hairline diagrams connect projects into a believable record of systems built and decisions made.",
+  "interactionIdea": "Project rows expand inline like annotated ledger entries, revealing architecture sketches and concise case-study details; a keyboard-friendly index lets visitors filter work by domain, role, or technical constraint.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, restrained; maximize variety"
+}

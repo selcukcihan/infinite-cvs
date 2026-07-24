@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.basics.current_title }} — {{ profile.basics.full_name }}">
+  <title>{{ profile.basics.full_name }} · {{ profile.basics.current_title }}</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to portfolio</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="Back to top">{{ profile.basics.full_name }}</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#orbit">Orbit</a>
+      <a href="#archive">Archive</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>Portfolio</span><span aria-hidden="true">/</span><span>Selected trajectory</span></p>
+        <h1 id="hero-title">{{ profile.basics.full_name }}</h1>
+        <p class="role">{{ profile.basics.current_title }}</p>
+        <div class="summary">
+          {% for paragraph in profile.summary | paragraphs %}
+          <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if profile.experience.length %}
+      <div class="orbit-visual" id="orbit" aria-label="Experience orbit">
+        <div class="orbit-core" aria-hidden="true"><span></span></div>
+        <div class="orbit-ring ring-one" aria-hidden="true"></div>
+        <div class="orbit-ring ring-two" aria-hidden="true"></div>
+        <div class="orbit-ring ring-three" aria-hidden="true"></div>
+        <nav class="orbit-bodies" aria-label="Visual experience navigation">
+          {% for item in profile.experience %}
+          <a class="orbit-body body-{{ loop.index }}" href="#experience-{{ loop.index }}" aria-label="Go to {{ item.company }}">
+            <span class="body-dot"></span>
+            <span class="body-label"><small>{{ item.dates }}</small>{{ item.company }}</span>
+          </a>
+          {% endfor %}
+        </nav>
+      </div>
+      {% endif %}
+
+      {% if profile.experience.length %}<a class="scroll-cue" href="#experience-1"><span>Begin orbit</span><i aria-hidden="true"></i></a>{% endif %}
+    </section>
+
+    {% if profile.experience.length %}
+    <div class="experience-layout">
+      <aside class="index-panel" aria-label="Experience index">
+        <p class="index-title">Trajectory / {{ profile.experience.length }}</p>
+        <ol>
+          {% for item in profile.experience %}
+          <li><a href="#experience-{{ loop.index }}" data-orbit-link="{{ loop.index }}"><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{{ item.company }}</a></li>
+          {% endfor %}
+        </ol>
+      </aside>
+
+      <section class="experience-stream" aria-label="Professional experience">
+        {% for item in profile.experience %}
+        <article class="experience" id="experience-{{ loop.index }}" data-orbit-panel="{{ loop.index }}">
+          <div class="sequence" aria-hidden="true"><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><i></i></div>
+          <div class="experience-heading">
+            <p class="metadata">{{ item.dates }} <span>·</span> Experience</p>
+            <h2>
+              {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.company }}<span class="outbound" aria-hidden="true">↗</span></a>{% else %}{{ item.company }}{% endif %}
+            </h2>
+            <p class="experience-role">{{ item.title }}</p>
+          </div>
+          <div class="experience-detail">
+            {% if item.descriptions.length %}
+            <ul class="outcomes">
+              {% for description in item.descriptions %}<li>{{ description }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if item.tech.length %}
+            <div class="stack">
+              <p>Tools &amp; systems</p>
+              <ul>{% for technology in item.tech %}<li>{{ technology }}</li>{% endfor %}</ul>
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </div>
+    {% endif %}
+
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="archive-intro">
+        <p class="eyebrow">Coordinates / Capabilities</p>
+        <h2 id="archive-title">Field notes</h2>
+      </div>
+
+      <div class="skills-panel">
+        <h3>Skills constellation</h3>
+        <ul class="skill-orbit">
+          {% for skill in profile.skills %}<li><span aria-hidden="true">✦</span>{{ skill }}</li>{% endfor %}
+        </ul>
+      </div>
+
+      <div class="credentials">
+        <section aria-labelledby="education-title">
+          <p class="section-number">A</p>
+          <h3 id="education-title">Education</h3>
+          {% for item in profile.education %}
+          <article><h4>{{ item.institution }}</h4><p>{{ item.degree }}</p></article>
+          {% endfor %}
+        </section>
+        <section aria-labelledby="certification-title">
+          <p class="section-number">B</p>
+          <h3 id="certification-title">Certifications</h3>
+          {% for item in profile.certifications %}
+          <article><h4>{{ item.name }}</h4><p>{{ item.issuer }}</p></article>
+          {% endfor %}
+        </section>
+      </div>
+    </section>
+
+    {% if profile.references.length %}
+    <section class="signals" aria-labelledby="signals-title">
+      <header>
+        <p class="eyebrow">Signals received</p>
+        <h2 id="signals-title">From the field</h2>
+      </header>
+      <div class="signal-list">
+        {% for reference in profile.references %}
+        <figure>
+          <blockquote><p>“{{ reference.testimonial }}”</p></blockquote>
+          <figcaption><strong>{{ reference.name }}</strong><span>{{ reference.title }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer id="contact">
+    <div>
+      <p class="eyebrow">Open channel</p>
+      <h2>Let’s connect<span aria-hidden="true">.</span></h2>
+    </div>
+    <address>
+      {% if profile.basics.email %}<a href="mailto:{{ profile.basics.email }}">{{ profile.basics.email }} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if profile.basics.url %}<a href="{{ profile.basics.url }}" target="_blank" rel="noopener noreferrer">{{ profile.basics.url }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </address>
+    <a class="to-top" href="#top">Return to origin ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "overall": 79,
+  "dimensions": {
+    "visualImpact": 86,
+    "readability": 68,
+    "informationDesign": 84,
+    "responsiveness": 61,
+    "originality": 93,
+    "professionalism": 86
+  },
+  "strengths": [
+    "Distinctive botanical-system metaphor executed with unusual restraint and consistency.",
+    "Strong desktop hierarchy, cohesive palette, and clear project-by-project career narrative.",
+    "Measurable outcomes, company history, and technical taxonomy preserve substantive resume content."
+  ],
+  "weaknesses": [
+    "Mobile retains dense side-by-side project layouts, producing uncomfortably tiny body copy and labels.",
+    "Taxonomy chips, metadata, and interaction controls are undersized even on desktop.",
+    "The exceptionally long mobile page and repeated specimen structure create scanning fatigue."
+  ],
+  "verdict": "A polished and genuinely original portfolio whose excellent desktop concept is undermined by a mobile layout that prioritizes composition over legibility.",
+  "recommendation": "revise",
+  "slug": "maintainers-field-guide",
+  "evaluatedAt": "2026-07-24T13:21:46.173Z"
+}

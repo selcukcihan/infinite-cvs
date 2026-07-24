@@ -1,0 +1,9 @@
+{
+  "slug": "debug-picnic",
+  "name": "Debug Picnic",
+  "direction": "Combine rigorous engineering content with the visual language of a smart sketchbook. Clean structured columns are interrupted by hand-drawn arrows, tiny mascots, highlighted observations, and candid postmortem notes. Keep layouts disciplined and typography large, using ink black, notebook cream, tomato red, grass green, and occasional sky blue. Humor lives in annotations, never at the expense of credibility.",
+  "visualMotif": "Margin doodles, bug sketches, sticky tabs, circled bottlenecks, and handwritten corrections layered over crisp diagrams.",
+  "interactionIdea": "Hovering or focusing on annotations reveals short lessons, failed approaches, and surprising production details; a switch hides the doodle layer for a fully formal reading mode.",
+  "round": 1,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}

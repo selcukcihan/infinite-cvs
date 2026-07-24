@@ -1,0 +1,9 @@
+{
+  "slug": "competent-little-arcade",
+  "name": "Competent Little Arcade",
+  "direction": "Borrow the optimism and immediacy of an early computer arcade without turning the portfolio into a game. Use crisp bitmap-inspired display type only for headings, highly readable sans-serif prose, large score-like impact metrics, and modular project screens. Keep the palette mostly black and oatmeal, with one saturated color per section and deliberately limited pixel ornament.",
+  "visualMotif": "Status panels, level maps, achievement stamps, sprite-scale system diagrams, and chunky focus indicators.",
+  "interactionIdea": "Keyboard or tap controls move through a short project selector; choosing Details immediately opens a normal, accessible case-study article rather than a novelty game.",
+  "round": 2,
+  "seedPrompt": "professional, fun, nerdy, artistic, backendy, frontendy and restrained; maximize variety"
+}
